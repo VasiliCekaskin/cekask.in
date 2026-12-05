@@ -1,34 +1,32 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { plain } from "@/components/Emphasis";
 import { getContent, profile } from "@/content";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getLocale, type LocaleParams } from "@/i18n/params";
 
 /*
  * The link preview card for social networks and messengers: a miniature of
- * the home page's first screen (header, availability flag, headline, button,
- * portrait in its corner-mark frame, facts). Rendered once per locale at
- * build time.
+ * the CV's head (header, availability flag, headline, button, portrait in
+ * its corner-mark frame, facts). Rendered once per locale at build time.
  */
 
 const size = { width: 1200, height: 630 };
 
-/* The site's dark tokens from app/globals.css. Swap for the light set
- * (bg #f6f4ef, ink #23271f, …) to render a light card instead. */
+/* The site's tokens from app/globals.css. */
 const c = {
-  bg: "#171916",
-  surfaceSunk: "#131512",
-  ink: "#e8e6e0",
-  ink2: "#bcc0b6",
-  ink3: "#969b8f",
-  line: "#2d312b",
-  lineStrong: "#454a42",
-  accent: "#9dbfa6",
-  accentInk: "#171916",
-  green: "#78c493",
-  greenInk: "#b5e0c2",
+  bg: "#ffffff",
+  surfaceSunk: "#f4f5f2",
+  ink: "#1b1e19",
+  ink2: "#474d44",
+  ink3: "#626a5e",
+  line: "#e6e8e2",
+  lineStrong: "#cdd1c8",
+  accent: "#4e6e58",
+  button: "#33473a",
+  accentInk: "#f6f4ef",
+  green: "#3d8b5a",
+  greenInk: "#24563a",
 };
 
 export function generateStaticParams() {
@@ -41,7 +39,7 @@ export function generateImageMetadata({ params }: { params: { locale: string } }
   return [
     {
       id: "card",
-      alt: `${profile.name} — ${plain(site.headline)}`,
+      alt: `${profile.name} — ${site.headline}`,
       size,
       contentType: "image/png",
     },
@@ -68,7 +66,7 @@ function Corner({ top, left }: { top: boolean; left: boolean }) {
 
 export default async function OpenGraphImage({ params }: { params: LocaleParams }) {
   const locale = await getLocale(params);
-  const { site, facts, contact } = getContent(locale);
+  const { site, facts, cv } = getContent(locale);
 
   const [geist, geistSemiBold, serif, serifItalic, portrait] = await Promise.all([
     // ImageResponse can't read woff2, so these are static TTF/WOFF copies of
@@ -81,20 +79,14 @@ export default async function OpenGraphImage({ params }: { params: LocaleParams 
   ]);
   const portraitSrc = `data:image/png;base64,${portrait.toString("base64")}`;
 
-  // The headline with its *emphasis* in italic sage, split into words so
-  // satori can wrap it like running text.
+  // The headline, split into words so satori can wrap it like running text.
   const words = site.headline
-    .replace(/\u00AD/g, "") // soft hyphens are for the web page only
-    .split(/\*(.+?)\*/g)
-    .flatMap((part, i) =>
-      part
-        .split(" ")
-        .filter(Boolean)
-        .map((word) => ({ word, em: i % 2 === 1 })),
-    );
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => ({ word, em: false }));
 
   // Long headlines (German) get a smaller size so the button stays clear of the facts.
-  const headlineSize = plain(site.headline).length > 85 ? 44 : 54;
+  const headlineSize = site.headline.length > 85 ? 44 : 50;
 
   const photoH = 384;
   const photoW = Math.round((photoH * profile.portrait.width) / profile.portrait.height);
@@ -174,13 +166,13 @@ export default async function OpenGraphImage({ params }: { params: LocaleParams 
                   display: "flex",
                   padding: "14px 30px",
                   borderRadius: 999,
-                  background: c.accent,
+                  background: c.button,
                   color: c.accentInk,
                   fontFamily: "Geist SemiBold",
                   fontSize: 20,
                 }}
               >
-                {contact.button}
+                {cv.mailButton}
               </div>
             </div>
           </div>

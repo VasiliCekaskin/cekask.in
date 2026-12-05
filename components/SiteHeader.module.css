@@ -42,19 +42,6 @@
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: 1.2rem;
-  transition: transform 300ms var(--bounce);
-}
-
-.brand:hover .logo {
-  transform: rotate(-8deg);
-}
-
-:global([data-motto="vibe"]) .logo {
-  transform: rotate(-8deg);
-}
-
-:global([data-motto="vibe"]) .brand:hover .logo {
-  transform: rotate(352deg) scale(1.1);
 }
 
 .name {
@@ -82,54 +69,30 @@
   background: var(--line);
 }
 
-/* Link to the DIY with AI guides on the subdomain. */
-.diy {
+/* Email: the one solid button in the bar. */
+.mail {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
   min-height: 2.5rem;
-  padding: 0.35rem 0.8rem;
-  border: var(--border);
+  padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
-  color: var(--ink);
+  background: var(--button);
+  color: var(--accent-ink);
   font-size: var(--text-sm);
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.diy:hover {
-  border-color: var(--line-strong);
-  background: var(--surface);
-}
-
-.diyShort {
-  display: none;
-}
-
-/* Email: the one solid button in the bar, so it's easy to find. */
-.mail {
-  border-color: var(--button);
-  background: var(--button);
-  color: var(--accent-ink);
-}
-
 .mail:hover {
-  border-color: var(--button-hover);
   background: var(--button-hover);
 }
 
-@media (max-width: 56rem) {
-  .diyLong {
-    display: none;
-  }
-
-  .diyShort {
-    display: inline;
-  }
+.short {
+  display: none;
 }
 
-/* Phones: logo plus name only, tools shrink to icons. */
+/* Phones: logo plus name only, short button label. */
 @media (max-width: 40rem) {
   .role {
     display: none;
@@ -143,18 +106,12 @@
     display: none;
   }
 
-  .diy {
-    padding-inline: 0.6rem;
+  .long {
+    display: none;
   }
 
-  /* Phones: icons only (the link text stays for screen readers). */
-  .diyShort {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .short {
+    display: inline;
   }
 }
 

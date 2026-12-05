@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ConsentSettingsButton } from "@/components/ConsentBanner";
 import { Value } from "@/components/LegalPage";
 import { legal } from "../legal";
 
 /*
  * English translations of the legal texts in content/de/legal.tsx. The
  * German version is the binding one — keep both in sync when editing.
- * They cover every site in `legal.sites` (cekask.in and diywithai.cekask.in).
+ * They cover every site in `legal.sites` (cekask.in, vibed.cekask.in and
+ * diywithai.cekask.in).
  */
 
 function TranslationNote({ germanPath }: { germanPath: string }) {
@@ -117,8 +117,8 @@ export function DatenschutzText() {
       <p>Protecting your data matters to me. This privacy policy applies to the following websites:</p>
       <SiteList />
       <p>
-        Neither website sets cookies, and both work without tracking, analytics tools, contact forms
-        or advertising. I do not collect any personal data through these websites myself. The
+        None of these websites sets cookies, and all of them work without tracking, analytics tools,
+        contact forms or advertising. I do not collect any personal data through these websites myself. The
         following explains which data is processed technically by the hosting provider, what is
         stored in your browser, and why.
       </p>
@@ -136,7 +136,7 @@ export function DatenschutzText() {
 
       <h2>2. Hosting and server log files</h2>
       <p>
-        Both websites are hosted by <Value value={hosting.provider} missing="Hosting provider" />
+        All of these websites are hosted by <Value value={hosting.provider} missing="Hosting provider" />
         {hosting.address && <> ({hosting.address})</>}. When you open a page, the hosting provider
         processes technically necessary data, in particular:
       </p>
@@ -174,21 +174,22 @@ export function DatenschutzText() {
       <p>
         No cookies are set. Some information is, however, stored in your browser&apos;s local storage
         (localStorage). This data stays on your device and is not sent to me or to anyone else. You
-        can delete it at any time by clearing the site data in your browser.
+        can delete it at any time by clearing the site data in your browser. cekask.in itself stores
+        nothing in your browser.
       </p>
       <p>
-        <strong>Your choice in the cookie notice (cekask.in).</strong> So the notice doesn&apos;t
+        <strong>Your choice in the cookie notice (vibed.cekask.in).</strong> So the notice doesn&apos;t
         appear on every visit, your decision and its time are stored. This is strictly necessary
         (§ 25(2) no. 2 TDDDG). The legal basis is Art. 6(1)(c) GDPR in conjunction with Art. 7(1)
         GDPR (proof of consent).
       </p>
       <p>
-        <strong>Game progress (cekask.in), only with consent.</strong> If you agree, the website
+        <strong>Game progress (vibed.cekask.in), only with consent.</strong> If you agree, the website
         remembers your best score in the “Whack-a-Vasili” mini game and the easter eggs found in the
         office. Without consent, these values are only kept until you close the page. The legal
         basis is your consent (§ 25(1) TDDDG, Art. 6(1)(a) GDPR). You can withdraw it at any time
-        with effect for the future; the stored progress is then deleted:{" "}
-        <ConsentSettingsButton label="Open cookie settings" />
+        with effect for the future via “Cookie settings” at the bottom of every page on
+        vibed.cekask.in; the stored progress is then deleted.
       </p>
       <p>
         <strong>Progress in the guides (diywithai.cekask.in).</strong> So you can continue a guide

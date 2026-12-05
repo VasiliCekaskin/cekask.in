@@ -13,10 +13,6 @@
   line-height: 1.45;
 }
 
-:global([data-motto="vibe"]) .flag {
-  transform: rotate(-1.5deg);
-}
-
 .lamp {
   width: 0.65rem;
   height: 0.65rem;

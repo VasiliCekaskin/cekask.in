@@ -2,11 +2,8 @@ import type { SiteText } from "../types";
 
 export const site: SiteText = {
   role: "Softwareentwickler",
-  location: "Raum Düsseldorf",
-  // \u00AD = soft hyphen: lets the long compounds break in the big headline.
-  headline: "Software\u00ADentwickler aus der Finanz- und Versicherungs\u00ADbranche. Bereit für die *nächste Heraus\u00ADforderung.*",
-  intro:
-    "Ich bin Vasili und entwickle in Festanstellung Webanwendungen und AWS-Infrastruktur, die täglich in Produktion laufen. Jetzt suche ich eine neue Stelle und freue mich über Ihre Einladung zum Gespräch.",
+  location: "Ratingen (Raum Düsseldorf)",
+  headline: "Softwareentwickler für TypeScript, AWS und React Native: Web, iOS und Android.",
 
   availability: {
     headline: "Offen für eine neue Stelle",
@@ -14,8 +11,8 @@ export const site: SiteText = {
   },
 
   seo: {
-    title: "Vasili Cekaskin — Softwareentwickler",
+    title: "Vasili Cekaskin — Softwareentwickler (TypeScript, AWS, React Native)",
     description:
-      "Softwareentwickler aus der Finanz- und Versicherungsbranche, Raum Düsseldorf: Webanwendungen und AWS-Infrastruktur. Offen für eine neue Stelle, nebenbei Beratung und Websites zum Festpreis.",
+      "Lebenslauf von Vasili Cekaskin, Softwareentwickler im Raum Düsseldorf: TypeScript, Next.js und Node.js auf AWS (CDK, ECS/Fargate, DynamoDB, Cognito) sowie React-Native-Apps für iOS und Android.",
   },
 };

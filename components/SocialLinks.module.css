@@ -21,7 +21,3 @@
   background: var(--button);
   color: var(--accent-ink);
 }
-
-:global([data-motto="vibe"]) .link:hover {
-  transform: rotate(-12deg) scale(1.1);
-}

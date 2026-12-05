@@ -1,5 +1,5 @@
-/* "Totally professional": a clean CV on white. Sans-serif throughout,
-   one sage accent, a grey sidebar panel, a timeline rail. */
+/* The CV: clean on white. Sans-serif throughout, one sage accent, a grey
+   sidebar panel, a timeline rail. Prints on A4 without header or footer. */
 
 .cv {
   display: grid;
@@ -71,6 +71,18 @@
 .role {
   font-size: var(--text-lg);
   color: var(--ink-2);
+}
+
+.headline {
+  max-width: 44rem;
+  font-size: var(--text-lg);
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .headBar {
@@ -237,74 +249,19 @@
   color: var(--line-strong);
 }
 
-.projects {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.project {
-  display: grid;
-  gap: 0.4rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.project a {
-  color: var(--ink);
+.h3 a {
+  color: inherit;
   text-decoration: none;
 }
 
-.project a:hover {
+.h3 a:hover {
   color: var(--accent);
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.table th,
-.table td {
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-  text-align: left;
-}
-
-.table tr:first-child th,
-.table tr:first-child td {
-  border-top: 1px solid var(--line);
-}
-
-.table th {
-  font-weight: 600;
-}
-
-.table td {
-  padding-left: 1rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  text-align: right;
-}
-
-.tableNote {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--ink-3);
-}
-
-.note {
-  margin-top: 1rem;
-  font-size: var(--text-sm);
-  color: var(--ink-2);
 }
 
 /* ---- Sidebar: a quiet grey panel ---- */
 
 .side {
+  order: 1;
   display: grid;
   align-content: start;
   gap: 1.75rem;
@@ -383,6 +340,16 @@
     column-gap: 3.5rem;
   }
 
+  .main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .side {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .side {
     position: sticky;
     top: calc(var(--header-height) + 1.5rem);
@@ -391,8 +358,19 @@
 
 /* Printing: just the CV on white paper. */
 @media print {
-  .headBar :global(.button) {
+  .actions {
     display: none;
+  }
+
+  .fact,
+  .points li {
+    break-inside: avoid;
+  }
+
+  .period,
+  .h3,
+  .place {
+    break-after: avoid;
   }
 
   .cv {
@@ -400,19 +378,72 @@
     gap: 1.5rem;
   }
 
-  .grid {
-    grid-template-columns: minmax(0, 1fr) 14rem;
-    column-gap: 2rem;
+  /* Paper: block flow for everything that can break across pages (Chrome
+     overlaps grid content split over pages). The sidebar comes first in the
+     source, so contact and skills print as a compact block on page one. */
+  .cv,
+  .head,
+  .grid,
+  .main,
+  .section,
+  .timeline,
+  .entry {
+    display: block;
+  }
+
+  .head > * + *,
+  .main > * + *,
+  .section > * + *,
+  .entry + .entry,
+  .entry > * + * {
+    margin-top: 0.6rem;
+  }
+
+  .head {
+    margin-bottom: 1.5rem;
+  }
+
+  .main > * + *,
+  .entry + .entry {
+    margin-top: 1.5rem;
+  }
+
+  .grid > .side {
+    margin-bottom: 1.75rem;
   }
 
   .side {
     position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
     padding: 0;
     background: none;
   }
 
-  .project {
-    padding: 0;
-    border: 0;
+  /* Contact and languages side by side, skills in three columns below. */
+  .side > section:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .side > section:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+
+  .side > section:nth-child(2) > .sideH2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .skillGroup + .skillGroup {
+    margin-top: 0;
+  }
+
+  .h2 {
+    break-after: avoid;
   }
 }

@@ -36,11 +36,14 @@ export const legal: LegalConfig = {
     url: "https://www.ldi.nrw.de",
   },
 
-  // Both sites are hosted on Vercel (checked via response headers, 19.11.2026).
+  // All sites are hosted on Vercel (cekask.in and diywithai checked via response
+  // headers, 19.11.2026). If vibed.cekask.in ever moves elsewhere, update the
+  // hosting section of the privacy policy.
   sites: [
-    { domain: "cekask.in", name: "Portfolio Vasili Cekaskin", url: "https://cekask.in" },
+    { domain: "cekask.in", name: "Vasili Cekaskin, CV", url: "https://cekask.in" },
+    { domain: "vibed.cekask.in", name: "vibed. (games and experiments)", url: "https://vibed.cekask.in" },
     { domain: "diywithai.cekask.in", name: "DIY with AI", url: "https://diywithai.cekask.in" },
   ],
 
-  lastUpdated: "19.11.2026",
+  lastUpdated: "05.12.2026",
 };

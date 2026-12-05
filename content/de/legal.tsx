@@ -1,4 +1,3 @@
-import { ConsentSettingsButton } from "@/components/ConsentBanner";
 import { Value } from "@/components/LegalPage";
 import { legal } from "../legal";
 
@@ -6,9 +5,9 @@ import { legal } from "../legal";
  * Rechtstexte auf Deutsch. Die deutsche Fassung ist maßgeblich; die englische
  * in content/en/legal.tsx ist eine Übersetzung.
  *
- * Sie gelten für alle Websites in `legal.sites` (cekask.in und
- * diywithai.cekask.in). Die Subdomain hat kein eigenes Impressum und keine
- * eigene Datenschutzerklärung, sondern verlinkt hierher.
+ * Sie gelten für alle Websites in `legal.sites` (cekask.in, vibed.cekask.in
+ * und diywithai.cekask.in). Die Subdomains haben kein eigenes Impressum und keine
+ * eigene Datenschutzerklärung, sondern verlinken hierher.
  */
 
 function SiteList() {
@@ -105,7 +104,7 @@ export function DatenschutzText() {
       </p>
       <SiteList />
       <p>
-        Beide Websites setzen keine Cookies und kommen ohne Tracking, Analyse-Tools,
+        Keine dieser Websites setzt Cookies, und alle kommen ohne Tracking, Analyse-Tools,
         Kontaktformulare und Werbung aus. Ich selbst erhebe über diese Websites keine
         personenbezogenen Daten. Im Folgenden steht, welche Daten beim Hosting technisch anfallen,
         was in Ihrem Browser gespeichert wird und warum.
@@ -124,7 +123,7 @@ export function DatenschutzText() {
 
       <h2>2. Hosting und Server-Logfiles</h2>
       <p>
-        Beide Websites werden bei <Value value={hosting.provider} missing="Hosting-Anbieter" />
+        Alle diese Websites werden bei <Value value={hosting.provider} missing="Hosting-Anbieter" />
         {hosting.address && <> ({hosting.address})</>} gehostet. Beim Aufruf einer Seite verarbeitet
         der Hosting-Anbieter technisch notwendige Daten, insbesondere:
       </p>
@@ -163,21 +162,22 @@ export function DatenschutzText() {
         Cookies werden nicht gesetzt. Einige Angaben speichern die Websites aber im lokalen Speicher
         Ihres Browsers (localStorage). Diese Daten bleiben auf Ihrem Gerät und werden weder an mich
         noch an Dritte übertragen. Sie können sie jederzeit löschen, indem Sie die Websitedaten in
-        Ihrem Browser löschen.
+        Ihrem Browser löschen. cekask.in selbst speichert nichts in Ihrem Browser.
       </p>
       <p>
-        <strong>Ihre Auswahl im Cookie-Hinweis (cekask.in).</strong> Damit der Hinweis nicht bei
+        <strong>Ihre Auswahl im Cookie-Hinweis (vibed.cekask.in).</strong> Damit der Hinweis nicht bei
         jedem Besuch erscheint, wird Ihre Entscheidung samt Zeitpunkt gespeichert. Das ist
         unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Rechtsgrundlage ist Art. 6 Abs. 1 lit. c
         DSGVO in Verbindung mit Art. 7 Abs. 1 DSGVO (Nachweis der Einwilligung).
       </p>
       <p>
-        <strong>Spielstände (cekask.in), nur mit Einwilligung.</strong> Wenn Sie zustimmen, merkt
+        <strong>Spielstände (vibed.cekask.in), nur mit Einwilligung.</strong> Wenn Sie zustimmen, merkt
         sich die Website Ihren Bestwert im Minispiel „Whack-a-Vasili“ und die im Büro gefundenen
         Easter Eggs. Ohne Einwilligung bleiben diese Werte nur bis zum Schließen der Seite erhalten.
         Rechtsgrundlage ist Ihre Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie
         können sie jederzeit mit Wirkung für die Zukunft widerrufen; die gespeicherten Spielstände
-        werden dann gelöscht: <ConsentSettingsButton label="Cookie-Einstellungen öffnen" />
+        werden dann gelöscht. Das geht über „Cookie-Einstellungen“ unten auf jeder Seite von
+        vibed.cekask.in.
       </p>
       <p>
         <strong>Fortschritt in den Anleitungen (diywithai.cekask.in).</strong> Damit Sie eine

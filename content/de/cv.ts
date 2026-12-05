@@ -1,0 +1,114 @@
+import type { CvText, Fact } from "../types";
+
+/**
+ * Der Lebenslauf. Alle Fakten stammen aus Vasilis eigenem Lebenslauf
+ * (Downloads, 2026) oder aus seinen Repositories; nichts ist geschätzt.
+ * Daten konkret halten (MM.JJJJ) und die englische Fassung synchron halten.
+ */
+
+export const facts: Fact[] = [
+  { value: "7+ Jahre", label: "Softwareentwicklung seit 08.2019, davon 4+ als Softwareentwickler" },
+  { value: "AWS in Produktion", label: "CDK, ECS/Fargate, DynamoDB, Cognito, S3" },
+  { value: "iOS & Android", label: "Eigene App mit React Native (Expo) gebaut und ausgeliefert" },
+];
+
+export const cv: CvText = {
+  eyebrow: "Lebenslauf",
+  summaryTitle: "Profil",
+  summary: [
+    "Softwareentwickler mit Schwerpunkt TypeScript, AWS und React / React Native. Aktuell entwickle und betreibe ich kundennahe Anwendungen in der Baufinanzierung: vom Next.js-Frontend über Node.js-Services bis zur AWS-Infrastruktur in CDK, samt CI/CD und Monitoring.",
+    "Neben dem Job habe ich eigenständig eine iOS- und Android-App mit React Native (Expo) gebaut: vom Datenmodell und den Zugriffsregeln über Cloud-Speicher und Abos bis zu den TestFlight-Builds. Ich übernehme Verantwortung, arbeite eng mit Fachbereichen zusammen und arbeite mich schnell in neue Systeme ein.",
+  ],
+  contactTitle: "Kontakt",
+  mailSubject: "Ihr Lebenslauf auf cekask.in",
+  mailButton: "E-Mail schreiben",
+  printButton: "Drucken / als PDF speichern",
+
+  skillsTitle: "Kenntnisse",
+  skills: [
+    { group: "Sprachen", items: ["TypeScript", "JavaScript", "SQL", "Ruby"] },
+    { group: "Web & Mobile", items: ["React", "Next.js", "React Native (Expo)", "iOS- & Android-Builds (EAS, TestFlight)"] },
+    { group: "AWS", items: ["CDK", "ECS/Fargate", "S3", "CloudFront", "DynamoDB", "Cognito", "CloudWatch"] },
+    { group: "Backend & Daten", items: ["Node.js", "REST- & GraphQL-APIs", "Drittanbieter-Integrationen", "PostgreSQL", "Row-Level Security"] },
+    { group: "Auslieferung", items: ["CI/CD (GitHub Actions)", "Docker", "Automatisierte Tests", "Logging & Monitoring", "Anwendungssicherheit"] },
+    { group: "Arbeitsweise", items: ["Zusammenarbeit mit Fachbereichen", "KI-gestützte Entwicklung mit Review"] },
+  ],
+
+  experienceTitle: "Berufserfahrung",
+  experience: [
+    {
+      period: "01.2024 – heute",
+      title: "Softwareentwickler",
+      place: "Qualitypool GmbH · Baufinanzierung und Finanzdienstleistungen",
+      points: [
+        "Eine Selbstauskunft-Anwendung für Baufinanzierungen von Anfang bis Ende umgesetzt: kundennahe Abläufe in Next.js bis zur automatischen Vorgangsanlage in Europace über dessen API, betrieben auf AWS ECS/Fargate mit DynamoDB und Amazon Cognito.",
+        "Entwicklung und Betrieb von Services, die mit AWS CDK verwaltet werden: containerisierte Anwendungen, geplante Verarbeitung, S3-Dokumentsynchronisation und ein mit Zwei-Faktor-Authentifizierung gesicherter Reporting- und Export-Service.",
+        "Produktivanwendungen modernisiert: React- und Next.js-Upgrades sowie Migration von Chakra UI auf Mantine; automatisierte Tests, CI/CD, Logging und Monitoring verbessert.",
+        "Enge Zusammenarbeit mit Fachbereichen, um Anforderungen aus der Finanzbranche in sichere Features, APIs und externe Integrationen umzusetzen.",
+      ],
+    },
+    {
+      period: "02.2022 – 11.2023",
+      title: "Softwareentwickler",
+      place: "InVision AG · Workforce-Management (injixo)",
+      points: [
+        "Das Docebo-LMS in die Workforce-Management-Plattform injixo integriert und Drittanbieter-Dienste an bestehende Produktabläufe angebunden.",
+        "Konfigurierbare Netzwerk-Zugriffsregeln auf Kontoebene umgesetzt und Messungen der Servicequalität unterstützt.",
+        "An der Migration von Altfunktionen in die Cloud-Plattform mitgearbeitet.",
+      ],
+    },
+    {
+      period: "08.2019 – 02.2022",
+      title: "Ausbildung: Fachinformatiker für Anwendungsentwicklung",
+      place: "InVision AG, Düsseldorf",
+      points: [
+        "Gemeinsam mit einem weiteren Auszubildenden die API einer internen Wand-Installation erweitert und an ein externes Beatmaking-Gerät angebunden; dafür Crystal gelernt.",
+      ],
+    },
+  ],
+
+  projectsTitle: "Eigene Projekte",
+  projects: [
+    {
+      period: "03.2026 – heute",
+      title: "Mobile- und Web-Produkt für iOS, Android und das Web",
+      place: "Eigenständig gebaut, neben dem Job",
+      points: [
+        "Eine React-Native-Codebasis (Expo) für iOS und Android, dazu eine Next.js-Web-App mit API, auf einem gemeinsamen PostgreSQL-Backend (Supabase).",
+        "Autorisierung direkt in der Datenbank mit PostgreSQL Row-Level Security; Schemaänderungen als rückwärtskompatible Migrationen.",
+        "Medienspeicher auf AWS S3 hinter signierten CloudFront-URLs, bereitgestellt mit CDK; Anmeldung mit Apple und Google; In-App-Abos.",
+        "Automatisierte EAS-Builds nach TestFlight mit GitHub Actions. Arbeit mit KI-Coding-Agenten unter regelbasierten Review- und Prüfschritten.",
+      ],
+    },
+    {
+      period: "11.2026 – heute",
+      title: "DIY with AI",
+      place: "diywithai.cekask.in",
+      url: "https://diywithai.cekask.in/de",
+      points: [
+        "Schritt-für-Schritt-Anleitungen, mit denen Menschen ohne Technik-Erfahrung echte Aufgaben mit ihrer eigenen KI erledigen, zuerst eine eigene Website. Next.js, Deutsch und Englisch.",
+      ],
+    },
+  ],
+
+  // Die Ausbildung (08.2019 – 02.2022) steht unter Berufserfahrung.
+  educationTitle: "Schulbildung & erste Ausbildung",
+  education: [
+    {
+      period: "08.2018 – 08.2019",
+      title: "Fachabitur",
+      place: "Franz-Jürgens-Berufskolleg, Düsseldorf",
+      points: [],
+    },
+    {
+      period: "08.2015 – 04.2018",
+      title: "Ausbildung zum Industriemechaniker",
+      place: "BKS GmbH, Velbert",
+      points: [],
+    },
+  ],
+
+  languagesTitle: "Sprachen",
+  languages: ["Deutsch (Muttersprache)", "Englisch (fließend)", "Russisch (fließend)"],
+  photoAlt: "Porträt von Vasili Cekaskin",
+};

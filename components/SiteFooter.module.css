@@ -6,10 +6,6 @@
 }
 
 /* Vibecoded: a solid dark slab. */
-:global([data-motto="vibe"]) .footer {
-  background: var(--ink);
-  color: var(--bg);
-}
 
 .inner {
   display: flex;
@@ -48,13 +44,4 @@
 
 .legal a:hover {
   color: var(--ink);
-}
-
-:global([data-motto="vibe"]) .legal a {
-  font-weight: 700;
-  text-decoration-color: var(--pop-1);
-}
-
-:global([data-motto="vibe"]) .legal a:hover {
-  color: var(--pop-2);
 }
