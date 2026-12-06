@@ -16,8 +16,8 @@ export const cv: CvText = {
   eyebrow: "Lebenslauf",
   summaryTitle: "Profil",
   summary: [
-    "Softwareentwickler mit Schwerpunkt TypeScript, AWS und React / React Native. Aktuell entwickle und betreibe ich kundennahe Anwendungen in der Baufinanzierung: vom Next.js-Frontend über Node.js-Services bis zur AWS-Infrastruktur in CDK, samt CI/CD und Monitoring.",
-    "Neben dem Job habe ich eigenständig eine iOS- und Android-App mit React Native (Expo) gebaut: vom Datenmodell und den Zugriffsregeln über Cloud-Speicher und Abos bis zu den TestFlight-Builds. Ich übernehme Verantwortung, arbeite eng mit Fachbereichen zusammen und arbeite mich schnell in neue Systeme ein.",
+    "Ich arbeite als Softwareentwickler mit TypeScript, AWS und React / React Native. Bei Qualitypool entwickle und betreibe ich kundennahe Anwendungen für die Baufinanzierung – von Next.js-Oberflächen bis zu Node.js-Services und CDK-verwalteter Infrastruktur.",
+    "Neben der Arbeit habe ich eine iOS- und Android-App mit React Native (Expo) gebaut, einschließlich Datenmodell, Zugriffsregeln, Cloud-Speicher, Abos und TestFlight-Builds. Ich arbeite mit Fachbereichen zusammen und beteilige mich an den Teilen eines Features, die ich gut kenne.",
   ],
   contactTitle: "Kontakt",
   mailSubject: "Ihr Lebenslauf auf cekask.in",

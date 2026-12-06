@@ -1,4 +1,4 @@
-import { Cv } from "@/components/cv/Cv";
+import { Portfolio } from "@/components/Portfolio";
 import { getContent, profile } from "@/content";
 import { getLocale, type LocaleParams } from "@/i18n/params";
 
@@ -37,7 +37,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
           __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Cv locale={locale} />
+      <Portfolio locale={locale} />
     </>
   );
 }

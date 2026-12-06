@@ -1,0 +1,103 @@
+.walker {
+  position: fixed;
+  z-index: 30;
+  display: grid;
+  justify-items: center;
+  width: 3.5rem;
+  pointer-events: none;
+  transition: left var(--travel-duration) linear, top var(--travel-duration) linear, opacity 240ms ease, transform 240ms ease;
+}
+
+.walkerButton {
+  width: 3.3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 2px 1px #0e0b1710);
+}
+
+.walkerButton svg { width: 100%; height: auto; overflow: visible; }
+.trail { opacity: 0; fill: var(--pop); }
+.body { transform-box: fill-box; transform-origin: 50% 100%; }
+.jacket { fill: #3a4447; stroke: #293235; stroke-width: 1.5; stroke-linejoin: round; }
+.jacketSeam, .eye, .smile { fill: none; stroke: #d7dddc; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.arm { fill: #f0c5a6; stroke: #cb9678; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tattoo { fill: none; stroke: #313042; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.frontLeg, .backLeg { fill: #323240; stroke: #20202b; stroke-width: 1.4; stroke-linejoin: round; }
+.boot { fill: #171820; stroke: #0e0f15; stroke-width: 1.2; stroke-linejoin: round; }
+.neck, .face { fill: #efc4a4; stroke: #c99374; stroke-width: 1.2; }
+.ear { fill: #efc4a4; stroke: #c99374; stroke-width: 1.2; stroke-linecap: round; }
+.cap { fill: #f4f0e5; stroke: #b6b0a7; stroke-width: 1.3; stroke-linejoin: round; }
+.capMark { stroke: #777689; stroke-width: 1; stroke-linecap: round; }
+.eye { stroke: #34313e; stroke-width: 2; }
+.smile { stroke: #8d5149; stroke-width: 1.5; }
+.hammer { transform-box: fill-box; transform-origin: 90% 82%; transition: transform 260ms ease; }
+.handle { stroke: #a26d37; stroke-width: 4; stroke-linecap: round; }
+.hammerHead { fill: #879fa4; stroke: #526a70; stroke-width: 1; stroke-linejoin: round; }
+.spark { opacity: 0; fill: none; stroke: #718b90; stroke-width: 1.5; stroke-linecap: round; }
+
+.walker[data-facing="left"] .walkerButton svg { transform: scaleX(-1); }
+.walker[data-phase="running"] .body { animation: bounce 170ms infinite alternate ease-in-out; }
+.walker[data-phase="running"] .frontLeg { transform-box: fill-box; transform-origin: 50% 0; animation: step-front 190ms infinite alternate ease-in-out; }
+.walker[data-phase="running"] .backLeg { transform-box: fill-box; transform-origin: 50% 0; animation: step-back 190ms infinite alternate ease-in-out; }
+.walker[data-phase="running"] .hammer { animation: tool-run 250ms infinite alternate ease-in-out; }
+.walker[data-phase="running"] .trail { animation: foot-trail 500ms infinite ease-out; }
+.walker[data-phase="working"] .hammer { animation: hammer-hit 360ms ease-in-out 4; }
+.walker[data-phase="working"] .spark { animation: sparkle 360ms ease-out 4; }
+.walker[data-phase="away"] { opacity: 0; transform: translateY(10px) scale(.78); transition: none; }
+.walker[data-phase="away"] .walkerButton { pointer-events: none; }
+.walker[data-phase="away"] .bubble { opacity: 0; }
+.walker[data-phase="returning"] { opacity: 1; animation: reenter 500ms ease-out; }
+.bubble {
+  position: absolute;
+  bottom: calc(100% - .25rem);
+  left: 50%;
+  width: max-content;
+  max-width: 11rem;
+  padding: .38rem .62rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .61rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translate(-25%, .2rem);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+.walker[data-phase="running"] .bubble,
+.walker[data-phase="working"] .bubble,
+.walker[data-phase="returning"] .bubble,
+.walker[data-phase="done"] .bubble,
+.walker:hover .bubble,
+.walker:focus-within .bubble { opacity: 1; transform: translate(-25%, 0); }
+:global([data-mini-finish="1"]) { outline: 1px solid color-mix(in srgb, var(--signal) 65%, transparent); outline-offset: 4px; border-radius: 2px; }
+:global([data-mini-finish="2"]) { background-color: color-mix(in srgb, var(--signal) 8%, var(--surface)); box-shadow: inset 3px 0 color-mix(in srgb, var(--signal) 65%, transparent); }
+:global([data-mini-finish="3"]) { border-bottom-color: var(--signal); text-decoration-line: underline; text-decoration-color: color-mix(in srgb, var(--signal) 75%, transparent); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+
+@keyframes bounce { to { transform: translateY(-2px); } }
+@keyframes step-front { to { transform: rotate(27deg); } }
+@keyframes step-back { to { transform: rotate(-27deg); } }
+@keyframes tool-run { to { transform: rotate(12deg); } }
+@keyframes foot-trail { 20% { opacity: .8; transform: translateX(-3px); } 100% { opacity: 0; transform: translateX(-12px); } }
+@keyframes hammer-hit { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-38deg); } 55% { transform: rotate(5deg); } 78% { transform: rotate(-28deg); } }
+@keyframes sparkle { 20% { opacity: .9; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes reenter { from { opacity: 0; transform: translateY(8px) scale(.85); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 40rem) {
+  .walker { width: 3rem; }
+  .walkerButton { width: 2.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walker, .walkerButton, .hammer, .bubble { transition: none; }
+  .walker[data-phase="running"] .body,
+  .walker[data-phase="running"] .frontLeg,
+  .walker[data-phase="running"] .backLeg,
+  .walker[data-phase="running"] .hammer,
+  .walker[data-phase="working"] .hammer,
+  .walker[data-phase="working"] .spark,
+  .walker[data-phase="returning"] { animation: none; }
+}

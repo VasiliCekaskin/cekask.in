@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -39,8 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f3f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#171d20" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -50,6 +54,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} className={fontVariables}>
       <body>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try { const saved = localStorage.getItem("cekask-theme"); const preferred = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred; } catch { document.documentElement.dataset.theme = "light"; }`}
+        </Script>
         <a className="skip-link" href="#main">
           {ui.skipLink}
         </a>

@@ -3,7 +3,7 @@ import type { SiteText } from "../types";
 export const site: SiteText = {
   role: "Software Engineer",
   location: "Ratingen (Düsseldorf area), Germany",
-  headline: "Software engineer for TypeScript, AWS and React Native: web, iOS and Android.",
+  headline: "Software engineer working across web, mobile applications and cloud services.",
 
   availability: {
     headline: "Open to a new role",
@@ -11,8 +11,8 @@ export const site: SiteText = {
   },
 
   seo: {
-    title: "Vasili Cekaskin — Software Engineer (TypeScript, AWS, React Native)",
+    title: "Vasili Cekaskin — Software Engineer for Web, Mobile & AWS",
     description:
-      "CV of Vasili Cekaskin, software engineer near Düsseldorf: TypeScript, Next.js and Node.js on AWS (CDK, ECS/Fargate, DynamoDB, Cognito), and React Native apps for iOS and Android.",
+      "Vasili Cekaskin builds customer-facing web and mobile products, connects them to business systems, and takes them into production with TypeScript, AWS and React Native.",
   },
 };

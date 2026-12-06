@@ -3,7 +3,7 @@ import type { SiteText } from "../types";
 export const site: SiteText = {
   role: "Softwareentwickler",
   location: "Ratingen (Raum Düsseldorf)",
-  headline: "Softwareentwickler für TypeScript, AWS und React Native: Web, iOS und Android.",
+  headline: "Softwareentwickler für Web-, Mobile-Anwendungen und Cloud-Services.",
 
   availability: {
     headline: "Offen für eine neue Stelle",
@@ -11,8 +11,8 @@ export const site: SiteText = {
   },
 
   seo: {
-    title: "Vasili Cekaskin — Softwareentwickler (TypeScript, AWS, React Native)",
+    title: "Vasili Cekaskin — Softwareentwickler für Web, Mobile und AWS",
     description:
-      "Lebenslauf von Vasili Cekaskin, Softwareentwickler im Raum Düsseldorf: TypeScript, Next.js und Node.js auf AWS (CDK, ECS/Fargate, DynamoDB, Cognito) sowie React-Native-Apps für iOS und Android.",
+      "Vasili Cekaskin entwickelt kundennahe Web- und Mobile-Produkte, verbindet sie mit Geschäftssystemen und bringt sie mit TypeScript, AWS und React Native in den Produktivbetrieb.",
   },
 };

@@ -16,8 +16,8 @@ export const cv: CvText = {
   eyebrow: "Curriculum vitae",
   summaryTitle: "Profile",
   summary: [
-    "Software engineer focused on TypeScript, AWS and React / React Native. I currently build and run customer-facing applications in mortgage finance, from the Next.js frontend through Node.js services to the AWS infrastructure in CDK, its CI/CD and its monitoring.",
-    "Next to my job I built an iOS and Android app with React Native (Expo) on my own, from the data model and access rules through cloud storage and subscriptions to TestFlight builds. I take ownership, work closely with business stakeholders and learn unfamiliar systems quickly.",
+    "I work as a software engineer across TypeScript, AWS and React / React Native. At Qualitypool, I develop and operate customer-facing mortgage applications, from Next.js interfaces to Node.js services and CDK-managed infrastructure.",
+    "Alongside work, I built an iOS and Android app with React Native (Expo), covering the data model, access rules, cloud storage, subscriptions and TestFlight builds. I work with business stakeholders and contribute across the parts of a feature I know.",
   ],
   contactTitle: "Contact",
   mailSubject: "Your CV on cekask.in",

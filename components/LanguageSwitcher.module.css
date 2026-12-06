@@ -1,26 +1,25 @@
 .list {
   display: flex;
   align-items: center;
-  padding: 2px;
-  border: var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  gap: .15rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .link {
   display: grid;
   place-items: center;
-  min-width: 2.4rem;
+  min-width: 2rem;
   height: 2rem;
-  padding-inline: 0.5rem;
-  border-radius: var(--radius-pill);
+  padding-inline: .35rem;
+  border-radius: 2px;
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--ink-2);
   text-decoration: none;
-  transition: background-color 200ms var(--ease);
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
 }
 
 .link:hover {
@@ -29,6 +28,6 @@
 }
 
 .link[aria-current="true"] {
-  background: var(--button);
-  color: var(--accent-ink);
+  background: var(--surface-sunk);
+  color: var(--accent);
 }

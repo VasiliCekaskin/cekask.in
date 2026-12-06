@@ -4,6 +4,7 @@ import { alternatesFor, locales } from "@/i18n/config";
 
 const pages = [
   { path: "", changeFrequency: "monthly", priority: 1 },
+  { path: "/cv", changeFrequency: "monthly", priority: 0.8 },
   { path: "/impressum", changeFrequency: "yearly", priority: 0.1 },
   { path: "/datenschutz", changeFrequency: "yearly", priority: 0.1 },
 ] as const;

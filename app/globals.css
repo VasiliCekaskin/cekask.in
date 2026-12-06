@@ -1,32 +1,40 @@
 /* ------------------------------------------------------------------
    Tokens
-   Plain white, crisp ink, one sage accent. Always light, like a printed CV.
+   Field paper, graphite, and quiet mineral blue.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #ffffff;
+  --bg: #f2f3f1;
   --bg-pattern: none;
   --bg-size: 22px 22px;
-  --surface: #ffffff;
-  --surface-sunk: #f4f5f2;
-  --ink: #1b1e19;
-  --ink-2: #474d44;
-  --ink-3: #626a5e;
-  --line: #e6e8e2;
-  --line-strong: #cdd1c8;
-  --accent: #4e6e58;
-  --accent-ink: #f6f4ef;
-  --button: #33473a;
-  --button-hover: #283a2e;
+  --surface: #fafbf9;
+  --surface-sunk: #e8ebe8;
+  --ink: #20292c;
+  --ink-2: #4f5c60;
+  --ink-3: #737f82;
+  --line: #d9dfdd;
+  --line-strong: #b6c0be;
+  --accent: #48636b;
+  --accent-ink: #f8faf9;
+  --button: #3c5861;
+  --button-hover: #314951;
+  --hero: #e4e9e7;
+  --hero-ink: #20292c;
+  --hero-muted: #526166;
+  --signal: #5b7780;
+  --pop: #d5c6a5;
+  --pop-ink: #282a28;
+  --muted-bg: #e9edeb;
+  --case-soft: #e9edeb;
 
-  --green: #3d8b5a;
-  --green-ink: #24563a;
-  --green-soft: #e5efe6;
-  --green-line: #c4dbc8;
+  --green: #64828a;
+  --green-ink: #36545b;
+  --green-soft: #e5edec;
+  --green-line: #c6d6d4;
 
   --border: 1px solid var(--line);
   --shadow: none;
   --shadow-sm: none;
-  --radius: 12px;
+  --radius: 8px;
   --radius-pill: 999px;
 
   --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
@@ -54,6 +62,34 @@
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #171d20;
+  --surface: #20272a;
+  --surface-sunk: #293235;
+  --ink: #e4e9e7;
+  --ink-2: #bbc5c5;
+  --ink-3: #929fa1;
+  --line: #394548;
+  --line-strong: #566467;
+  --accent: #a4bbc0;
+  --accent-ink: #1c2427;
+  --button: #9bb2b7;
+  --button-hover: #b5c7ca;
+  --hero: #242d30;
+  --hero-ink: #e4e9e7;
+  --hero-muted: #b9c5c6;
+  --signal: #9bb2b7;
+  --pop: #c9b991;
+  --pop-ink: #242526;
+  --muted-bg: #1d2528;
+  --case-soft: #252e31;
+  --green: #9bb2b7;
+  --green-ink: #c0d0d1;
+  --green-soft: #273336;
+  --green-line: #425558;
+  color-scheme: dark;
 }
 
 /* ------------------------------------------------------------------
@@ -147,7 +183,7 @@ svg {
 }
 
 ::selection {
-  background: var(--green-soft);
+  background: color-mix(in srgb, var(--accent) 25%, var(--surface));
   color: var(--ink);
 }
 
@@ -234,7 +270,7 @@ svg {
   min-height: 2.9rem;
   padding: 0.7rem 1.4rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 2px;
   background: var(--button);
   color: var(--accent-ink);
   font: inherit;
@@ -250,6 +286,11 @@ svg {
 
 .button:hover {
   background: var(--button-hover);
+}
+
+.button:focus-visible,
+a:focus-visible {
+  outline-color: var(--accent);
 }
 
 .button-secondary {
