@@ -9,7 +9,7 @@ import type { CvText, Fact } from "../types";
 export const facts: Fact[] = [
   { value: "7+ years", label: "Building software since 08.2019, 4+ of them as a software engineer" },
   { value: "AWS in production", label: "CDK, ECS/Fargate, DynamoDB, Cognito, S3" },
-  { value: "iOS & Android", label: "React Native (Expo) app built and shipped on my own" },
+  { value: "iOS & Android", label: "Apps released via App Store Connect and Google Play at work, plus my own React Native (Expo) app" },
 ];
 
 export const cv: CvText = {
@@ -27,10 +27,10 @@ export const cv: CvText = {
   skillsTitle: "Skills",
   skills: [
     { group: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Ruby"] },
-    { group: "Web & mobile", items: ["React", "Next.js", "React Native (Expo)", "iOS & Android builds (EAS, TestFlight)"] },
+    { group: "Web & mobile", items: ["React", "Next.js", "React Native (Expo)", "iOS & Android releases (App Store Connect, Google Play, EAS, TestFlight)"] },
     { group: "AWS", items: ["CDK", "ECS/Fargate", "S3", "CloudFront", "DynamoDB", "Cognito", "CloudWatch"] },
     { group: "Backend & data", items: ["Node.js", "REST & GraphQL APIs", "Third-party integrations", "PostgreSQL", "Row-level security"] },
-    { group: "Delivery", items: ["CI/CD (GitHub Actions)", "Docker", "Automated testing", "Logging & monitoring", "Application security"] },
+    { group: "Delivery", items: ["CI/CD (GitHub Actions)", "Docker", "Automated testing (Jest, Playwright, Cypress)", "Logging & monitoring", "Application security"] },
     { group: "Ways of working", items: ["Stakeholder collaboration", "AI-assisted development with review"] },
   ],
 
@@ -44,6 +44,8 @@ export const cv: CvText = {
         "Delivered a mortgage self-disclosure application end to end: customer-facing workflows in Next.js through automated case creation in Europace via its API, running on AWS ECS/Fargate with DynamoDB and Amazon Cognito.",
         "Develop and operate AWS CDK-managed services: containerized applications, scheduled processing, S3 document synchronization and a reporting and export service secured with two-factor authentication.",
         "Modernized production applications through React and Next.js upgrades and a Chakra UI to Mantine migration; improved automated testing, CI/CD, logging and monitoring.",
+        "Managed, extended and released mobile applications through App Store Connect and the Google Play Store.",
+        "Resolved upgrade issues caused by mismatched package versions, so upgrades could ship without breaking the apps.",
         "Work directly with business stakeholders to turn financial-services requirements into secure features, APIs and external integrations.",
       ],
     },
@@ -54,7 +56,10 @@ export const cv: CvText = {
       points: [
         "Integrated the Docebo LMS with the injixo workforce-management platform, connecting third-party services to established product workflows.",
         "Implemented configurable account-level network access controls and supported service-quality measurements.",
-        "Contributed to migrating legacy functionality into the cloud-based platform.",
+        "Integrated customer data from many different ACDs (the phone systems that route contact-center calls) into injixo, a SaaS used by thousands of customers, under a heavy load of incoming data.",
+        "Worked on the injixo forecast, which predicts incoming call volume for contact centers.",
+        "Extended and migrated legacy functionality, written in old JavaScript for the now-deprecated Internet Explorer, into the cloud-based platform.",
+        "Worked in the integrations, forecast and DevOps teams (4–10 people each) across my apprenticeship and engineering role.",
       ],
     },
     {
@@ -71,8 +76,9 @@ export const cv: CvText = {
   projects: [
     {
       period: "03.2026 – present",
-      title: "Mobile and web product for iOS, Android and the web",
-      place: "Built on my own, next to my job",
+      title: "TrackDemos: privacy-first music-demo sharing for iOS, Android and the web",
+      place: "Built on my own, next to my job · trackdemos.com",
+      url: "https://trackdemos.com",
       points: [
         "One React Native (Expo) codebase for iOS and Android, plus a Next.js web app and API, on a shared PostgreSQL (Supabase) backend.",
         "Authorization in the database with PostgreSQL row-level security; schema changes shipped as backward-compatible migrations.",
@@ -86,7 +92,7 @@ export const cv: CvText = {
       place: "diywithai.cekask.in",
       url: "https://diywithai.cekask.in/en",
       points: [
-        "Step-by-step guides that let people without a tech background get real tasks done with their own AI, starting with putting a website online. Next.js, German and English.",
+        "Completely free step-by-step guides for a modern problem: getting real tasks done with your own AI without a tech background, starting with putting a business website online. Next.js, German and English.",
       ],
     },
   ],

@@ -43,6 +43,7 @@ export const legal: LegalConfig = {
     { domain: "cekask.in", name: "Vasili Cekaskin, CV", url: "https://cekask.in" },
     { domain: "vibed.cekask.in", name: "vibed. (games and experiments)", url: "https://vibed.cekask.in" },
     { domain: "diywithai.cekask.in", name: "DIY with AI", url: "https://diywithai.cekask.in" },
+    { domain: "howiuseai.cekask.in", name: "How I approach AI", url: "https://howiuseai.cekask.in" },
   ],
 
   lastUpdated: "05.12.2026",

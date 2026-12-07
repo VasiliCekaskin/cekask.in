@@ -9,7 +9,7 @@ import type { CvText, Fact } from "../types";
 export const facts: Fact[] = [
   { value: "7+ Jahre", label: "Softwareentwicklung seit 08.2019, davon 4+ als Softwareentwickler" },
   { value: "AWS in Produktion", label: "CDK, ECS/Fargate, DynamoDB, Cognito, S3" },
-  { value: "iOS & Android", label: "Eigene App mit React Native (Expo) gebaut und ausgeliefert" },
+  { value: "iOS & Android", label: "Apps im Job über App Store Connect und Google Play veröffentlicht, dazu eine eigene React-Native-App (Expo)" },
 ];
 
 export const cv: CvText = {
@@ -27,10 +27,10 @@ export const cv: CvText = {
   skillsTitle: "Kenntnisse",
   skills: [
     { group: "Sprachen", items: ["TypeScript", "JavaScript", "SQL", "Ruby"] },
-    { group: "Web & Mobile", items: ["React", "Next.js", "React Native (Expo)", "iOS- & Android-Builds (EAS, TestFlight)"] },
+    { group: "Web & Mobile", items: ["React", "Next.js", "React Native (Expo)", "iOS- & Android-Releases (App Store Connect, Google Play, EAS, TestFlight)"] },
     { group: "AWS", items: ["CDK", "ECS/Fargate", "S3", "CloudFront", "DynamoDB", "Cognito", "CloudWatch"] },
     { group: "Backend & Daten", items: ["Node.js", "REST- & GraphQL-APIs", "Drittanbieter-Integrationen", "PostgreSQL", "Row-Level Security"] },
-    { group: "Auslieferung", items: ["CI/CD (GitHub Actions)", "Docker", "Automatisierte Tests", "Logging & Monitoring", "Anwendungssicherheit"] },
+    { group: "Auslieferung", items: ["CI/CD (GitHub Actions)", "Docker", "Automatisierte Tests (Jest, Playwright, Cypress)", "Logging & Monitoring", "Anwendungssicherheit"] },
     { group: "Arbeitsweise", items: ["Zusammenarbeit mit Fachbereichen", "KI-gestützte Entwicklung mit Review"] },
   ],
 
@@ -44,6 +44,8 @@ export const cv: CvText = {
         "Eine Selbstauskunft-Anwendung für Baufinanzierungen von Anfang bis Ende umgesetzt: kundennahe Abläufe in Next.js bis zur automatischen Vorgangsanlage in Europace über dessen API, betrieben auf AWS ECS/Fargate mit DynamoDB und Amazon Cognito.",
         "Entwicklung und Betrieb von Services, die mit AWS CDK verwaltet werden: containerisierte Anwendungen, geplante Verarbeitung, S3-Dokumentsynchronisation und ein mit Zwei-Faktor-Authentifizierung gesicherter Reporting- und Export-Service.",
         "Produktivanwendungen modernisiert: React- und Next.js-Upgrades sowie Migration von Chakra UI auf Mantine; automatisierte Tests, CI/CD, Logging und Monitoring verbessert.",
+        "Mobile Apps betreut, erweitert und über App Store Connect und den Google Play Store veröffentlicht.",
+        "Upgrade-Probleme durch nicht zueinander passende Paketversionen gelöst, damit Upgrades die Apps nicht beschädigen.",
         "Enge Zusammenarbeit mit Fachbereichen, um Anforderungen aus der Finanzbranche in sichere Features, APIs und externe Integrationen umzusetzen.",
       ],
     },
@@ -54,7 +56,10 @@ export const cv: CvText = {
       points: [
         "Das Docebo-LMS in die Workforce-Management-Plattform injixo integriert und Drittanbieter-Dienste an bestehende Produktabläufe angebunden.",
         "Konfigurierbare Netzwerk-Zugriffsregeln auf Kontoebene umgesetzt und Messungen der Servicequalität unterstützt.",
-        "An der Migration von Altfunktionen in die Cloud-Plattform mitgearbeitet.",
+        "Kundendaten aus vielen verschiedenen ACDs (den Telefonanlagen, die Anrufe im Contact-Center verteilen) in injixo integriert, eine SaaS mit Tausenden Kunden und hoher Last eingehender Daten.",
+        "An der injixo-Prognose mitgearbeitet, die das eingehende Anrufvolumen von Contact-Centern vorhersagt.",
+        "Altfunktionen in altem JavaScript für den inzwischen eingestellten Internet Explorer erweitert und in die Cloud-Plattform migriert.",
+        "In Ausbildung und Beruf in den Teams Integrationen, Prognose und DevOps gearbeitet (jeweils 4–10 Personen).",
       ],
     },
     {
@@ -71,8 +76,9 @@ export const cv: CvText = {
   projects: [
     {
       period: "03.2026 – heute",
-      title: "Mobile- und Web-Produkt für iOS, Android und das Web",
-      place: "Eigenständig gebaut, neben dem Job",
+      title: "TrackDemos: Musik-Demos privat teilen, für iOS, Android und das Web",
+      place: "Eigenständig gebaut, neben dem Job · trackdemos.com",
+      url: "https://trackdemos.com",
       points: [
         "Eine React-Native-Codebasis (Expo) für iOS und Android, dazu eine Next.js-Web-App mit API, auf einem gemeinsamen PostgreSQL-Backend (Supabase).",
         "Autorisierung direkt in der Datenbank mit PostgreSQL Row-Level Security; Schemaänderungen als rückwärtskompatible Migrationen.",
@@ -86,7 +92,7 @@ export const cv: CvText = {
       place: "diywithai.cekask.in",
       url: "https://diywithai.cekask.in/de",
       points: [
-        "Schritt-für-Schritt-Anleitungen, mit denen Menschen ohne Technik-Erfahrung echte Aufgaben mit ihrer eigenen KI erledigen, zuerst eine eigene Website. Next.js, Deutsch und Englisch.",
+        "Komplett kostenlose Schritt-für-Schritt-Anleitungen für ein modernes Problem: echte Aufgaben ohne Technik-Erfahrung mit der eigenen KI erledigen, zuerst eine eigene Business-Website. Next.js, Deutsch und Englisch.",
       ],
     },
   ],
