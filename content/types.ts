@@ -46,7 +46,7 @@ export type Fact = {
 
 /** One dated entry: a job, a project, a school. */
 export type CvEntry = {
-  /** Always concrete: "01.2024 – present". */
+  /** Use confirmed dates, or a confirmed duration when exact dates are unknown. */
   period: string;
   title: string;
   place: string;

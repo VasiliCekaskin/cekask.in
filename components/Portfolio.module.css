@@ -185,3 +185,9 @@
     padding: 1.1rem;
   }
 }
+
+.projectDetails { margin-top: 0.8rem; }
+.projectDetails summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.projectDetails summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.projectDetails ul { margin-top: 0.75rem; }
+.projectDetails li { color: var(--ink-2); }

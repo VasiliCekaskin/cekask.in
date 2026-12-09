@@ -3,10 +3,10 @@ import type { SiteText } from "../types";
 export const site: SiteText = {
   role: "Software Engineer",
   location: "Ratingen (Düsseldorf area), Germany",
-  headline: "Software engineer working across web, mobile applications and cloud services.",
+  headline: "Software for practical problems. Building products, maintaining them, and helping people use AI.",
 
   availability: {
-    headline: "Open to a new role",
+    headline: "Software for practical problems. Building products, maintaining them, and helping people use AI.",
     detail: "Remote or hybrid, Düsseldorf area",
   },
 

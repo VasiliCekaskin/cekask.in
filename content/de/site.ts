@@ -3,10 +3,10 @@ import type { SiteText } from "../types";
 export const site: SiteText = {
   role: "Softwareentwickler",
   location: "Ratingen (Raum Düsseldorf)",
-  headline: "Softwareentwickler für Web-, Mobile-Anwendungen und Cloud-Services.",
+  headline: "Software für praktische Aufgaben. Produkte bauen, betreuen und KI verständlich machen.",
 
   availability: {
-    headline: "Offen für eine neue Stelle",
+    headline: "Software für praktische Aufgaben. Produkte bauen, betreuen und KI verständlich machen.",
     detail: "Remote oder hybrid, Raum Düsseldorf",
   },
 

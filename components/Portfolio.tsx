@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 import { mailHref } from "./mailto";
 import styles from "./Portfolio.module.css";
 
-/** The home page: plain text, one column. What matters is how I work in a team. */
+/** Selected work first, with optional detail for a closer review. */
 export function Portfolio({ locale }: { locale: Locale }) {
   const text = work[locale];
   const mail = mailHref(getContent(locale).cv.mailSubject) ?? `mailto:${profile.email}`;
@@ -26,40 +26,6 @@ export function Portfolio({ locale }: { locale: Locale }) {
         </ul>
       </section>
 
-      <section id="approach" className={styles.section} aria-labelledby="approach-title">
-        <h2 id="approach-title">{text.practicesTitle}</h2>
-        <p className={styles.sectionIntro}>{text.practicesIntro}</p>
-        <div className={styles.practices}>
-          {text.practices.map((practice) => (
-            <article key={practice.id} id={practice.id} className={styles.practice}>
-              <h3>{practice.title}</h3>
-              <p className={styles.principle}>{practice.principle}</p>
-              <ul>{practice.points.map((point) => <li key={point}>{point}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="stories" className={styles.section} aria-labelledby="stories-title">
-        <h2 id="stories-title">{text.storiesTitle}</h2>
-        <p className={styles.sectionIntro}>{text.storiesIntro}</p>
-        {text.stories.map((story) => (
-          <article key={story.id} id={story.id} className={styles.story}>
-            <p className={styles.tag}>{story.tag}</p>
-            <h3>{story.title}</h3>
-            <dl>
-              <dt>{text.situationLabel}</dt>
-              <dd>{story.situation}</dd>
-              <dt>{text.actionsLabel}</dt>
-              <dd><ul>{story.actions.map((action) => <li key={action}>{action}</li>)}</ul></dd>
-              <dt>{story.resultLabel}</dt>
-              <dd>{story.result}</dd>
-            </dl>
-            {story.stack && <p className={styles.stack}>{story.stack.join(" · ")}</p>}
-          </article>
-        ))}
-      </section>
-
       <section id="projects" className={styles.section} aria-labelledby="projects-title">
         <h2 id="projects-title">{text.soloTitle}</h2>
         <p className={styles.sectionIntro}>{text.soloIntro}</p>
@@ -69,9 +35,53 @@ export function Portfolio({ locale }: { locale: Locale }) {
               <h3>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} <span aria-hidden="true">↗</span></a> : project.title}</h3>
               <p className={styles.meta}>{project.meta}</p>
               <p>{project.text}</p>
+              <details className={styles.projectDetails}>
+                <summary>{locale === "de" ? "Beitrag, Entscheidungen und Stand" : "Contribution, decisions and status"}</summary>
+                <ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              </details>
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="approach" className={styles.section} aria-labelledby="approach-title">
+        <h2 id="approach-title">{text.practicesTitle}</h2>
+        <p className={styles.sectionIntro}>{text.practicesIntro}</p>
+        <details className={styles.projectDetails}>
+          <summary>{locale === "de" ? "Tests, Reviews und Betrieb im Detail" : "Testing, reviews and operations in detail"}</summary>
+        <div className={styles.practices}>
+          {text.practices.map((practice) => (
+            <article key={practice.id} id={practice.id} className={styles.practice}>
+              <h3>{practice.title}</h3>
+              <p className={styles.principle}>{practice.principle}</p>
+              <ul>{practice.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        </details>
+      </section>
+
+      <section id="stories" className={styles.section} aria-labelledby="stories-title">
+        <h2 id="stories-title">{text.storiesTitle}</h2>
+        <p className={styles.sectionIntro}>{text.storiesIntro}</p>
+        {text.stories.map((story) => (
+          <article key={story.id} id={story.id} className={styles.story}>
+            <p className={styles.tag}>{story.tag}</p>
+            <h3>{story.title}</h3>
+            <details className={styles.projectDetails}>
+              <summary>{locale === "de" ? "Beispiel ansehen" : "Read the example"}</summary>
+            <dl>
+              <dt>{text.situationLabel}</dt>
+              <dd>{story.situation}</dd>
+              <dt>{text.actionsLabel}</dt>
+              <dd><ul>{story.actions.map((action) => <li key={action}>{action}</li>)}</ul></dd>
+              <dt>{story.resultLabel}</dt>
+              <dd>{story.result}</dd>
+            </dl>
+            {story.stack && <p className={styles.stack}>{story.stack.join(" · ")}</p>}
+            </details>
+          </article>
+        ))}
       </section>
 
       <section id="open-source" className={styles.section} aria-labelledby="oss-title">
