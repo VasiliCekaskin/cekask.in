@@ -22,6 +22,8 @@ export type Profile = {
   /** Green "open to a new role" flag. False hides it everywhere. */
   openToWork: boolean;
   email: string | null;
+  /** Shown on the CV page and in the PDF CV. `null` hides it. */
+  phone: string | null;
   social: {
     github: ExternalLink;
     linkedin: ExternalLink;
@@ -62,7 +64,12 @@ export type CvText = {
   /** Prefilled subject of the "email me" buttons. */
   mailSubject: string;
   mailButton: string;
-  printButton: string;
+  /** The finished PDF CV in /public, offered as a download instead of printing the page. */
+  pdf: { href: string; label: string };
+  /** Headline under the name, identical to the PDF CV. */
+  headline: string;
+  /** Link to the "how I work with AI" page, as in the PDF header. */
+  aiLink: { label: string; url: string };
   skillsTitle: string;
   skills: { group: string; items: string[] }[];
   experienceTitle: string;

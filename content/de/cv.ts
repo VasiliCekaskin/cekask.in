@@ -1,6 +1,7 @@
 import type { CvText, Fact } from "../types";
 
-// Facts confirmed by Vasili; keep both languages aligned.
+// Generated from output/resume-source/de.json by sync-portfolio.py.
+// Edit the JSON (shared with the PDF CV) and re-run the script.
 export const facts: Fact[] = [
   {
     "value": "Seit 2019",
@@ -8,80 +9,88 @@ export const facts: Fact[] = [
   },
   {
     "value": "AWS in Produktion",
-    "label": "CDK, ECS/Fargate, DynamoDB, Cognito, S3"
+    "label": "CDK, ECS/Fargate, Lambda, DynamoDB, Cognito, S3"
   },
   {
-    "value": "iOS & Android",
-    "label": "Apps im Job über App Store Connect und Google Play veröffentlicht, dazu eine eigene React-Native-App (Expo)"
+    "value": "Eigenes Produkt live",
+    "label": "TrackDemos: Web, iOS und Android, über 40 registrierte Nutzer"
   }
 ];
 
 export const cv: CvText = {
   "eyebrow": "Lebenslauf",
+  "headline": "Softwareentwickler · TypeScript · AWS · Produktentwicklung",
   "summaryTitle": "Profil",
   "summary": [
-    "Softwareentwickler seit 2019, einschließlich Ausbildung. Bei Qualitypool verantworte ich Kundenanwendungen mit TypeScript, React, Node.js und AWS von der Anforderung bis zum Betrieb, in direkter Abstimmung mit den Fachbereichen. Eigene Projekte vertiefen meine Erfahrung in Produktentwicklung und der verständlichen Vermittlung von KI-Anwendungen."
+    "Softwareentwickler seit 2019 (einschließlich Ausbildung) mit Schwerpunkt auf End-to-End-Produktentwicklung, AWS und Systemintegration. Erfahrung mit geschäftskritischen Anwendungen von der Anforderung bis zum Betrieb, Architekturentscheidungen und der Einarbeitung von Junior-Entwicklern. Mit TrackDemos ein eigenes Produkt mit Datenbankautorisierung, Medienverarbeitung und KI-Integration konzipiert, entwickelt und in Betrieb genommen."
   ],
   "contactTitle": "Kontakt",
   "mailSubject": "Ihr Lebenslauf auf cekask.in",
   "mailButton": "E-Mail schreiben",
-  "printButton": "Drucken / als PDF speichern",
-  "skillsTitle": "Kenntnisse",
+  "pdf": {
+    "href": "/downloads/Vasili-Cekaskin-Lebenslauf.pdf",
+    "label": "Lebenslauf als PDF herunterladen"
+  },
+  "aiLink": {
+    "label": "KI-Arbeitsweise",
+    "url": "https://howiuseai.cekask.in/de"
+  },
+  "skillsTitle": "Technische Kenntnisse",
   "skills": [
     {
-      "group": "Sprachen",
+      "group": "Sprachen & Frameworks",
       "items": [
         "TypeScript",
         "JavaScript",
         "SQL",
-        "Ruby"
-      ]
-    },
-    {
-      "group": "Web & Mobile",
-      "items": [
+        "Ruby/Rails",
         "React",
         "Next.js",
-        "React Native (Expo)",
-        "iOS- & Android-Releases (App Store Connect, Google Play, EAS, TestFlight)"
+        "Mantine",
+        "React Native/Expo",
+        "Go (Wartung)",
+        "Crystal (experimentell)"
       ]
     },
     {
-      "group": "AWS",
+      "group": "AWS & Infrastruktur",
       "items": [
         "CDK",
         "ECS/Fargate",
+        "Lambda",
         "S3",
+        "SQS",
         "CloudFront",
         "DynamoDB",
         "Cognito",
-        "CloudWatch"
-      ]
-    },
-    {
-      "group": "Backend & Daten",
-      "items": [
-        "Node.js",
-        "REST- & GraphQL-APIs",
-        "Drittanbieter-Integrationen",
-        "PostgreSQL",
-        "Row-Level Security"
-      ]
-    },
-    {
-      "group": "Auslieferung",
-      "items": [
-        "CI/CD (GitHub Actions)",
+        "CloudWatch",
         "Docker",
-        "Automatisierte Tests (Jest, Playwright, Cypress)",
-        "Logging & Monitoring"
+        "Kubernetes (Praxisgrundlagen)"
       ]
     },
     {
-      "group": "Arbeitsweise",
+      "group": "Daten & Schnittstellen",
       "items": [
-        "Zusammenarbeit mit Fachbereichen",
-        "KI-gestützte Entwicklung mit Review"
+        "PostgreSQL (RLS)",
+        "Hasura",
+        "GraphQL",
+        "REST",
+        "Whisper",
+        "GPT-4o-mini"
+      ]
+    },
+    {
+      "group": "Betrieb & Qualität",
+      "items": [
+        "Prometheus",
+        "Kibana/Elasticsearch",
+        "GitHub Actions",
+        "EAS",
+        "Jest",
+        "Playwright",
+        "Cypress",
+        "Code Reviews",
+        "KI-gestützte Entwicklung"
       ]
     }
   ],
@@ -89,67 +98,53 @@ export const cv: CvText = {
   "experience": [
     {
       "period": "01.2024 – heute",
-      "title": "Softwareentwickler",
-      "place": "Qualitypool GmbH · Baufinanzierung und Finanzdienstleistungen",
+      "title": "Softwareentwickler · Qualitypool GmbH (Hypoport-Gruppe)",
+      "place": "Baufinanzierung und Versicherung",
       "points": [
-        "Selbstauskunft für Baufinanzierungen umgesetzt, von Next.js-Kundenabläufen bis zur automatischen Vorgangsanlage über die Europace-API auf AWS ECS/Fargate, DynamoDB und Cognito.",
-        "Cognito-Gruppen für Benutzerrollen vorgeschlagen und durchgesetzt, aufbauend auf der bestehenden Anmeldung. Damit konnte auch der Projektmanager Zugriffsrechte übersichtlich zuweisen.",
-        "CDK-verwaltete Services entwickelt und betrieben, darunter geplante Verarbeitung, S3-Dokumentsynchronisation sowie Reporting und Exporte mit Zwei-Faktor-Authentifizierung.",
-        "Produktionsanwendungen durch React- und Next.js-Upgrades sowie die schrittweise Migration von Chakra UI auf Mantine modernisiert; Änderungen mit dem Team abgestimmt und über Tests und CI geprüft.",
-        "Mobile Apps betreut, erweitert und über App Store Connect und Google Play veröffentlicht; Konflikte zwischen Paketversionen bei Upgrades gelöst.",
-        "Für übernommene Projekte die technische Verantwortung von der Anforderung bis zum Betrieb getragen, Lösungen direkt mit den zuständigen Fachbereichen abgestimmt."
+        "**Digitale Selbstauskunft:** Im Pairing mit einem Junior-Entwickler verantwortet und umgesetzt; Architektur für DynamoDB-Sitzungen und White-Label-URLs pro Vermittler geleitet. Die Next.js-App auf ECS/Fargate ersetzt die manuelle Datenerfassung in Europace durch automatische Vorgangsanlage.",
+        "**Ninox-Dokumentenmigration:** Geschäftskritische Dokumente eigenverantwortlich nach S3 migriert: rund 90 % weniger abgerufene Daten, zentrale Ansicht wieder nutzbar. Vollständigkeitsprüfung vor jeder Löschung und Prüfsummen für geänderte Dateien.",
+        "**Rollenmodell für MYQ:** Cognito-Gruppen als zentrale Rollenquelle eingeführt, zwei Hasura-Datenbanken migriert und beide Portal-Apps umgestellt. Rollen via Pre-Authentication-Lambda übernommen; als langfristige Lösung einen separaten Autorisierungsdienst empfohlen.",
+        "**Plattform & Integrationen:** AWS-CDK-Services für geplante API-Datenjobs, S3-Backups und 2FA-geschützte Reports und Exporte; Code Reviews und Make-or-Buy-Bewertungen im selbstorganisierten Team.",
+        "**Frontend & Mobile:** MYQ- und GraphQL-Backoffice-Features; Migration Chakra UI zu Mantine, React-/Next.js-Upgrades mit Tests und CI. Features und Expo-Upgrades in Kunden- und Partner-Apps; Store-Releases über GitHub Actions/EAS."
       ]
     },
     {
       "period": "02.2022 – 11.2023",
-      "title": "Softwareentwickler",
-      "place": "InVision AG · Workforce-Management (injixo)",
+      "title": "Softwareentwickler · InVision AG",
+      "place": "Workforce-Management-SaaS injixo",
       "points": [
-        "Daten verschiedener ACD-Telefonanlagen unter hoher Eingangslast in injixo integriert, eine Workforce-Management-SaaS mit Tausenden Kunden.",
-        "An der Prognose des Anrufvolumens von Contact-Centern mitgearbeitet und JavaScript-Altfunktionen für Internet Explorer in die Cloud-Plattform migriert.",
-        "Docebo-LMS integriert, Netzwerk-Zugriffsregeln auf Kontoebene umgesetzt und Messungen der Servicequalität unterstützt."
+        "**ACD-Integrationen:** Five9, Talkdesk, Zendesk und Sikom im Pairing mit einem Senior-Entwickler angebunden. Heterogene Datenströme nahezu in Echtzeit in ein einheitliches Datenmodell überführt, überwiegend mit Ruby on Rails; Grundlage für Prognosen und Personalplanung bei einem Produkt mit Tausenden Kunden. Go-Connector für ältere On-Premises-Anlagen gewartet.",
+        "**Produktionsbetrieb & Observability:** Lastprobleme und Fehleranstiege nach Releases mit Prometheus und Kibana/Elasticsearch untersucht; mit DevOps an Kubernetes-Plattform, Verfügbarkeitsmessung und SLOs gearbeitet.",
+        "**Lernplattform:** Docebo vollständig in injixo integriert; Schulungen im eigenen Branding, Synchronisation von Nutzer- und Kursdaten sowie Freigabe und Sperrung einzelner Kurse im Produkt.",
+        "**Kontosicherheit & Legacy:** Konfigurierbares IP-Allowlisting implementiert; Ruby-Code in C++-Altsystemen über bestehenden Deployment-Prozess ausgeliefert und IE-JavaScript-Funktionen in die Cloud-Plattform migriert."
       ]
     },
     {
       "period": "08.2019 – 02.2022",
-      "title": "Ausbildung: Fachinformatiker für Anwendungsentwicklung",
+      "title": "Ausbildung · Fachinformatiker Anwendungsentwicklung",
       "place": "InVision AG, Düsseldorf",
       "points": [
-        "Als Abschlussprojekt eigenständig eine Premiumfunktion für Forecast-Backtesting für einen zahlenden Kunden entwickelt. Die bestehenden Prognosealgorithmen erarbeitet, die Funktion in das Prognosemodul integriert und über das Feature-Set des Kunden freigeschaltet."
+        "**Forecast-Backtesting:** Premiumfunktion für einen zahlenden Kunden entwickelt und nach Release genutzt: schema-validierter API-Endpunkt vor Python-Prognosemodellen, Vergleich von Prognose und tatsächlichem ACD-Anrufvolumen sowie Diagramm mit clientseitigem Caching.",
+        "**Experimentelle API-Integration:** WebSocket-Server in Crystal für eine LED-Wand zur Live-Steuerung einzelner Farbwerte entwickelt."
       ]
     }
   ],
-  "projectsTitle": "Ausgewählte eigenständige Arbeiten",
+  "projectsTitle": "Ausgewähltes Projekt",
   "projects": [
     {
-      "period": "Gestartet 03.2026",
-      "title": "TrackDemos: Musik-Demos privat teilen",
-      "place": "Eigenes Projekt mit KI-Unterstützung · trackdemos.com",
+      "period": "Seit 03.2026",
+      "title": "TrackDemos · Plattform für private Musik-Demos",
+      "place": "Live-Produkt: trackdemos.com · Next.js, Expo, Supabase, AWS CDK, RevenueCat",
       "url": "https://trackdemos.com",
       "points": [
-        "Aus dem eigenen Bedarf als Musiker entwickelt: unfertige Aufnahmen privat teilen. Produktgestaltung und Umsetzung mit KI-Unterstützung.",
-        "React Native (Expo), Next.js und PostgreSQL (Supabase); Zugriffsregeln in der Datenbank, Medien über AWS S3 und signierte CloudFront-URLs. Web-Version veröffentlicht; iOS und Android zur Prüfung bei Apple und Google eingereicht (Stand: 09.12.2026)."
-      ]
-    },
-    {
-      "period": "Veröffentlicht 11.2026",
-      "title": "DIY with AI",
-      "place": "diywithai.cekask.in",
-      "url": "https://diywithai.cekask.in/de",
-      "points": [
-        "Veröffentlichte Anleitungen auf Deutsch und Englisch für Menschen ohne technischen Hintergrund: Business-Websites und Abläufe mit bestehenden Tools. Wiederverwendbare Prompts, Prüfschritte und Hinweise auf Datenverarbeitung und rechtliche Risiken."
-      ]
-    },
-    {
-      "period": "Kundenprojekte",
-      "title": "Websites für zwei Kunden",
-      "place": "Erstellung, Betrieb und Suchmaschinenoptimierung",
-      "points": [
-        "Websites für zwei Kunden erstellt; technische Einrichtung, Hosting, Google-SEO und anschließende Pflege übernommen."
+        "**Produkt & Nutzung:** Allein konzipiert, entwickelt und betrieben; über 40 registrierte Nutzer, Hunderte Wiedergaben pro Monat, regelmäßige Uploads, sechs Sprachen. Web und API auf ECS/Fargate, iOS und Android mit Expo; plattformübergreifende Abos über RevenueCat. Web live, Apps in Store-Prüfung (12/2026).",
+        "**Autorisierung:** Granulare Songrechte über PostgreSQL Row-Level Security, automatischer Rechteentzug bei Ende einer Freundschaft; SQL-Sicherheitstests und CI-geprüfte Allowlist für Service-Role-Zugriffe.",
+        "**Medien-Pipeline:** AWS Lambda und ffmpeg erzeugen AAC-Dateien und Wellenformen aus privaten S3-Originalen. Fehlerbehandlung per SQS-DLQ; CloudFront-URLs mit 15 Minuten Gültigkeit.",
+        "**KI & Kostenkontrolle:** Whisper und GPT-4o-mini für Pro-Nutzer; Transaktionssperren pro Nutzer in PostgreSQL mit Tages- und Monatskontingenten sowie maximal drei parallelen Jobs. Kritische Änderungen mit schriftlichem Plan, separatem KI-Review und eigener Freigabe."
       ]
     }
   ],
-  "educationTitle": "Schulbildung & erste Ausbildung",
+  "educationTitle": "Weitere Ausbildung",
   "education": [
     {
       "period": "08.2018 – 08.2019",
@@ -162,13 +157,18 @@ export const cv: CvText = {
       "title": "Ausbildung zum Industriemechaniker",
       "place": "BKS GmbH, Velbert",
       "points": []
+    },
+    {
+      "period": "08.2009 – 07.2015",
+      "title": "Fachoberschulreife mit Qualifikationsvermerk",
+      "place": "Käthe-Kollwitz-Realschule, Ratingen",
+      "points": []
     }
   ],
-  "languagesTitle": "Sprachen",
+  "languagesTitle": "Sprachkenntnisse",
   "languages": [
     "Deutsch (Muttersprache)",
-    "Englisch (fließend)",
-    "Russisch (fließend)"
+    "Englisch und Russisch (fließend)"
   ],
   "photoAlt": "Porträt von Vasili Cekaskin"
 };

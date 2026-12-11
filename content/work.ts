@@ -43,12 +43,12 @@ export const work: Record<Locale, WorkText> = {
   "en": {
     "eyebrow": "Software engineer · Ratingen, Germany",
     "title": "Vasili Cekaskin",
-    "lead": "At Qualitypool, I build and operate customer applications for financial services. I take ownership from requirements through operation and work directly with business stakeholders. Selected independent work also shows my experience with products and practical uses of AI.",
+    "lead": "At Qualitypool (Hypoport group) I take projects from requirement to production: Next.js applications, AWS backends built with CDK, and integrations with partner systems such as Europace and Ninox. Alongside my job I designed, built and run TrackDemos on my own, a web and mobile product with 40+ registered users.",
     "emailCta": "Email me",
     "cvCta": "Read my CV",
     "facts": [
       "Building software since 2019, including my apprenticeship",
-      "Team experience at Qualitypool and InVision",
+      "Integrations, forecast and DevOps teams at InVision; product work at Qualitypool",
       "TypeScript · AWS · React / React Native"
     ],
     "practicesTitle": "How I work in a team",
@@ -100,25 +100,25 @@ export const work: Record<Locale, WorkText> = {
       }
     ],
     "storiesTitle": "Team stories",
-    "storiesIntro": "Five examples from project work.",
+    "storiesIntro": "Seven examples from project work: the problem, what I decided and did, and what changed.",
     "situationLabel": "Situation",
     "actionsLabel": "What I did with the team",
     "stories": [
       {
         "id": "europace",
-        "tag": "Qualitypool · Financial services",
-        "title": "Mortgage self-disclosure with automatic case creation",
-        "situation": "Customers needed to submit their details for a mortgage application online, and the data had to arrive as a case in Europace, the partner platform the business already works in.",
+        "tag": "Qualitypool · Mortgage",
+        "title": "Mortgage self-disclosure: no more manual transfer into Europace",
+        "situation": "Customer data for mortgage applications had to be transferred into Europace by hand. On top of that, every mortgage broker had to be able to offer the application under their own brand.",
         "actions": [
-          "Clarified the process with business stakeholders and agreed acceptance criteria before building.",
-          "Built the customer flow in Next.js and the services behind it on AWS ECS/Fargate with DynamoDB and Cognito, connected to the Europace API.",
+          "Owned and built the project jointly with a junior developer. We chose to pair on it because errors would directly affect end customers and the reputation of our brokers.",
+          "Led the technical decisions: the broker is resolved from the first URL path segment, session state lives in DynamoDB.",
+          "Built the Next.js customer flow on AWS ECS/Fargate with Cognito, connected to the Europace API so cases are created automatically.",
           "Covered the customer flow with end-to-end tests and released it through staging."
         ],
         "resultLabel": "Result",
-        "result": "Delivered: a customer flow with automatic case creation in Europace, running on AWS infrastructure I help operate.",
+        "result": "Cases arrive in Europace automatically instead of being typed in by hand, and each broker offers the application under their own brand.",
         "stack": [
           "Next.js",
-          "Node.js",
           "Europace API",
           "AWS ECS/Fargate",
           "DynamoDB",
@@ -128,16 +128,39 @@ export const work: Record<Locale, WorkText> = {
       {
         "id": "cognito-roles",
         "tag": "Qualitypool · Authorization",
-        "title": "Using existing Cognito groups for user roles",
-        "situation": "The main platform needed multiple user types. Cognito was already in use; the team considered options including a separate service or the production database for authorization.",
+        "title": "One source of user roles for the partner portal MYQ",
+        "situation": "MYQ, the partner portal with one app for finance and one for insurance, needed several user types. Cognito was already in use; a separate authorization service and permissions in the production database were also discussed.",
         "actions": [
-          "I proposed Cognito groups and explained why they fitted these requirements and our existing setup.",
-          "I drove the decision with day-to-day administration in mind, including how the project manager could assign access to users."
+          "Proposed Cognito groups as the single source of user roles, then designed and implemented the solution myself.",
+          "Migrated the existing records in two Hasura databases (application and metrics) and updated both portal apps to read roles from the new source.",
+          "Restored roles into the session through a Cognito pre-authentication Lambda. That is a pragmatic trade-off, not best practice; I made it explicit to the team and recommended a dedicated authorization service for the long term."
         ],
         "resultLabel": "Result",
-        "result": "The solution was implemented using Cognito groups. User access was easy to oversee, and the project manager could assign permissions directly. A separate authorization service was unnecessary for this requirement.",
+        "result": "Roles live in one place and the project manager assigns access directly, without a new service to build and run.",
         "stack": [
-          "Amazon Cognito"
+          "Amazon Cognito",
+          "AWS Lambda",
+          "Hasura",
+          "GraphQL",
+          "Next.js"
+        ]
+      },
+      {
+        "id": "ninox",
+        "tag": "Qualitypool · Data safety",
+        "title": "Moving business-critical documents out of Ninox without losing one",
+        "situation": "Customer documents stored in the Ninox cloud database put heavy load on the instance, and a view the business relied on no longer worked. The documents are business-critical: losing one was not an option.",
+        "actions": [
+          "Owned the project end to end: S3 became the primary store, and every document stays retrievable from Ninox at any time.",
+          "Verified the migration for completeness before anything was deleted in Ninox.",
+          "Changed files are detected by checksum in Ninox; users are notified and can re-import the stored file with one button."
+        ],
+        "resultLabel": "Result",
+        "result": "Around 90 % less data fetched from the Ninox instance, and the crucial view works again.",
+        "stack": [
+          "AWS S3",
+          "AWS CDK",
+          "Ninox"
         ]
       },
       {
@@ -163,16 +186,32 @@ export const work: Record<Locale, WorkText> = {
       {
         "id": "injixo",
         "tag": "InVision · Workforce-management SaaS (injixo)",
-        "title": "Contact-center data at scale, from intake to forecast",
-        "situation": "injixo is a workforce-management SaaS for contact centers with thousands of customers. It takes in a heavy, constant stream of data from many different ACDs, the phone systems that route calls, and forecasts how many calls each contact center will get.",
+        "title": "Contact-center data from intake to forecast to operations",
+        "situation": "injixo is a workforce-management SaaS for contact centers with thousands of customers. It takes in a constant stream of data from the customers' phone systems (ACDs) and forecasts how many calls each contact center will get. I worked in three of its teams.",
         "actions": [
-          "In the integrations team, brought customer data from many different ACD systems into the platform under heavy incoming load.",
-          "In the forecast team, worked on the forecast that predicts incoming call volume.",
-          "Extended and migrated legacy functionality written in old JavaScript for the deprecated Internet Explorer into the cloud-based platform.",
-          "Then worked in the DevOps team, and integrated the Docebo LMS and configurable network access controls into the product."
+          "Integrations team: integrated Five9, Talkdesk, Zendesk and Sikom in pair programming with a senior engineer, bringing different formats and near-real-time feeds into one data model (Ruby on Rails). Maintained a Go-based Windows connector for legacy on-premises systems.",
+          "Forecast team: worked on the forecast that predicts incoming call volume, the part of the product built on that data.",
+          "DevOps team: worked on the Kubernetes platform between engineering and operations, on necessary work no dedicated team had time for. Built alerting on service errors that emailed us when a service failed, an early step towards company-wide SLOs.",
+          "Debugged performance problems under load, error spikes after releases and customer tickets with Prometheus metrics and logs in Kibana/Elasticsearch.",
+          "Also: custom Ruby code inside complex C++ applications (development in a dedicated VM, rollout to all customers), migrating legacy Internet Explorer JavaScript into the cloud platform, and IP allowlisting per customer account."
         ],
         "resultLabel": "What it gave me",
-        "result": "I know the product end to end, from data intake through forecasting to operations, and I’m used to working in teams of 4 to 10 people with changing methods and people."
+        "result": "I know the product end to end, from data intake through forecasting to operations. In the DevOps team I learned how clear, well-designed infrastructure gives product teams new capabilities."
+      },
+      {
+        "id": "docebo",
+        "tag": "InVision · Product integration",
+        "title": "A branded learning platform inside injixo",
+        "situation": "injixo users should take trainings without leaving injixo, and the product team needed control over which courses each customer gets.",
+        "actions": [
+          "Integrated the Docebo LMS end to end, branded as injixo, so users never see that Docebo runs the trainings.",
+          "Kept users and enrolments in sync between both systems, so the product team can allow or block individual courses from within injixo."
+        ],
+        "resultLabel": "Result",
+        "result": "Trainings run inside injixo under its brand, and course access is controlled from the product.",
+        "stack": [
+          "Docebo LMS"
+        ]
       },
       {
         "id": "onboarding",
@@ -180,12 +219,12 @@ export const work: Record<Locale, WorkText> = {
         "title": "Helping others get productive",
         "situation": "New colleagues and apprentices join a codebase with many integrations, which is hard to learn from the code alone.",
         "actions": [
-          "Pair with them on real tickets instead of handing over documentation only.",
-          "Explain how the parts connect, from the interface through the APIs to the infrastructure.",
+          "Pair with them on real tickets instead of only handing over documentation.",
+          "Explain my approach and how the connected systems fit together, from the interface through the APIs to the infrastructure.",
           "Give reviews that explain the why, not only the what."
         ],
         "resultLabel": "Where it started",
-        "result": "In my own apprenticeship I extended an API for an internal wall installation together with another apprentice. Learning side by side is how I learned, and how I like to help."
+        "result": "In my apprenticeship I built a Crystal WebSocket server for the LED wall together with another apprentice, so the wall could be reprogrammed live like a 2D canvas. Learning side by side is how I learned, and how I like to help."
       }
     ],
     "ossQuestion": "Experiments that shaped my work",
@@ -195,17 +234,20 @@ export const work: Record<Locale, WorkText> = {
       "At my company at the time, I also proposed using AI with defined rules to identify anti-patterns in new pull requests. This was a proposal, not an adopted system."
     ],
     "soloTitle": "Selected independent work",
-    "soloIntro": "I develop this work in my own time. My professional role takes priority. These examples show results and experience from product development, guides and customer websites.",
+    "soloIntro": "I develop this work in my own time. My professional role takes priority. The selection shows a product I run on my own, guides on using AI, and websites I set up for friends.",
     "projects": [
       {
         "title": "TrackDemos",
-        "meta": "Since 03.2026 · Web live · iOS and Android in store review",
+        "meta": "Since 03.2026 · 40+ registered users · Web live · iOS and Android in store review",
         "url": "https://trackdemos.com",
-        "text": "I make music myself and wanted a way to share unfinished recordings privately. That led to TrackDemos, developed with AI assistance.",
+        "text": "I make music myself and wanted a way to share unfinished recordings privately with friends. TrackDemos is that product. I designed, built and run it alone, with AI assistance and a review process I can vouch for.",
         "details": [
-          "My contribution: the product idea, workflows, and responsibility for implementation across the web app, mobile apps and backend.",
-          "Implementation: React Native (Expo), Next.js and PostgreSQL (Supabase). Database rules control access; signed CloudFront URLs deliver media.",
-          "As of 9 December 2026: the web version is fully published. The iOS and Android versions are currently under review by Apple and Google."
+          "Usage: over 40 registered users, hundreds of plays per month and regular uploads from a core group of musicians.",
+          "Stack: Next.js web app and API on AWS ECS/Fargate, React Native (Expo) apps for iOS and Android, PostgreSQL (Supabase), subscriptions via RevenueCat (App Store, Google Play, web), six languages.",
+          "Authorization in the database: PostgreSQL row-level security is the access boundary. Friends get per-song capabilities (listen, comment, download, …) that end with the friendship; the admin client is limited to a CI-checked allowlist and access rules are covered by SQL tests.",
+          "Media pipeline (AWS CDK): a Lambda with ffmpeg turns private S3 originals into AAC renditions and waveforms, failures go to an SQS dead-letter queue, and playback runs via CloudFront URLs signed for 15 minutes.",
+          "AI with a limits gate: Whisper transcription and GPT-4o-mini tagging for Pro users sit behind a Postgres function with a per-user transaction lock, monthly and daily quotas and at most three parallel jobs.",
+          "Process: changes are classified into risk levels by rules; authorization, billing and migration changes need a written plan, an independent AI security review and my approval before they ship."
         ]
       },
       {
@@ -220,12 +262,11 @@ export const work: Record<Locale, WorkText> = {
         ]
       },
       {
-        "title": "Websites for two customers",
-        "meta": "Customer projects · Development and subsequent maintenance",
-        "text": "I built websites and their supporting technical setup for two customers. The work includes hosting, Google SEO and subsequent maintenance.",
+        "title": "Websites for two friends",
+        "meta": "Unpaid · Setup, hosting and Google SEO",
+        "text": "I built websites for two friends free of charge, including the technical setup, hosting and search optimization.",
         "details": [
-          "My contribution: taking care of the websites and their operation together, from initial setup through later changes.",
-          "Focus: maintaining useful web presences over time and helping people find them through Google Search."
+          "My contribution: setup, hosting and making the sites findable through Google Search."
         ]
       }
     ],
@@ -245,12 +286,12 @@ export const work: Record<Locale, WorkText> = {
   "de": {
     "eyebrow": "Softwareentwickler · Ratingen",
     "title": "Vasili Cekaskin",
-    "lead": "Bei Qualitypool entwickle und betreibe ich Kundenanwendungen für die Finanzbranche. Ich übernehme Verantwortung von der Anforderung bis zum Betrieb und arbeite direkt mit den Fachbereichen zusammen. Ausgewählte eigene Arbeiten zeigen außerdem meine Erfahrung mit Produkten und praktischen KI-Anwendungen.",
+    "lead": "Bei Qualitypool (Hypoport-Gruppe) bringe ich Projekte von der Anforderung bis in den Betrieb: Next.js-Anwendungen, AWS-Backends mit CDK und Integrationen in Partnersysteme wie Europace und Ninox. Neben dem Beruf habe ich TrackDemos allein konzipiert, entwickelt und betreibe es: ein Web- und Mobile-Produkt mit über 40 registrierten Nutzern.",
     "emailCta": "E-Mail schreiben",
     "cvCta": "Lebenslauf ansehen",
     "facts": [
       "Softwareentwicklung seit 2019, einschließlich Ausbildung",
-      "Teamerfahrung bei Qualitypool und InVision",
+      "Integrations-, Prognose- und DevOps-Team bei InVision; Produktarbeit bei Qualitypool",
       "TypeScript · AWS · React / React Native"
     ],
     "practicesTitle": "So arbeite ich im Team",
@@ -302,25 +343,25 @@ export const work: Record<Locale, WorkText> = {
       }
     ],
     "storiesTitle": "Beispiele aus dem Team",
-    "storiesIntro": "Fünf Beispiele aus der Projektarbeit.",
+    "storiesIntro": "Sieben Beispiele aus der Projektarbeit: das Problem, was ich entschieden und getan habe und was sich dadurch geändert hat.",
     "situationLabel": "Ausgangslage",
     "actionsLabel": "Was ich mit dem Team gemacht habe",
     "stories": [
       {
         "id": "europace",
-        "tag": "Qualitypool · Finanzdienstleistungen",
-        "title": "Selbstauskunft mit automatischer Vorgangsanlage",
-        "situation": "Kund:innen sollten ihre Angaben für eine Baufinanzierung online einreichen, und die Daten mussten als Vorgang in Europace ankommen, der Partnerplattform, mit der der Fachbereich bereits arbeitet.",
+        "tag": "Qualitypool · Baufinanzierung",
+        "title": "Selbstauskunft: Schluss mit der manuellen Übertragung nach Europace",
+        "situation": "Kundendaten für Baufinanzierungen mussten von Hand nach Europace übertragen werden. Außerdem sollte jeder Finanzierungsmakler die Anwendung unter eigener Marke anbieten können.",
         "actions": [
-          "Den Ablauf mit dem Fachbereich geklärt und Akzeptanzkriterien vor dem Bauen abgestimmt.",
-          "Den Kundenprozess in Next.js gebaut, die Services dahinter auf AWS ECS/Fargate mit DynamoDB und Cognito, angebunden an die Europace-API.",
+          "Das Projekt gemeinsam mit einem Junior-Entwickler verantwortet und umgesetzt – bewusst im Pairing, weil Fehler direkt Endkunden und den Ruf unserer Vermittler getroffen hätten.",
+          "Die technischen Entscheidungen geleitet: Der Makler wird aus dem ersten URL-Pfadsegment ermittelt, der Sitzungszustand liegt in DynamoDB.",
+          "Den Next.js-Kundenprozess auf AWS ECS/Fargate mit Cognito gebaut und an die Europace-API angebunden, sodass Vorgänge automatisch entstehen.",
           "Den Kundenprozess mit End-to-End-Tests abgesichert und über Staging ausgeliefert."
         ],
         "resultLabel": "Ergebnis",
-        "result": "Umgesetzt: ein Kundenprozess mit automatischer Vorgangsanlage in Europace, betrieben auf AWS-Infrastruktur, die ich mitbetreue.",
+        "result": "Vorgänge landen automatisch in Europace statt per Hand, und jeder Makler bietet die Anwendung unter eigener Marke an.",
         "stack": [
           "Next.js",
-          "Node.js",
           "Europace-API",
           "AWS ECS/Fargate",
           "DynamoDB",
@@ -330,16 +371,39 @@ export const work: Record<Locale, WorkText> = {
       {
         "id": "cognito-roles",
         "tag": "Qualitypool · Berechtigungen",
-        "title": "Benutzerrollen mit vorhandenen Cognito-Gruppen umsetzen",
-        "situation": "Die Hauptplattform brauchte unterschiedliche Benutzertypen. Cognito war bereits im Einsatz; für die Berechtigungen standen unter anderem ein eigener Service oder die Produktionsdatenbank zur Diskussion.",
+        "title": "Eine Quelle für Nutzerrollen im Vertriebspartnerportal MYQ",
+        "situation": "MYQ, das Vertriebspartnerportal mit je einer App für Finanzierung und Versicherung, brauchte mehrere Nutzertypen. Cognito war bereits im Einsatz; diskutiert wurden auch ein eigener Berechtigungsservice und Rechte in der Produktionsdatenbank.",
         "actions": [
-          "Ich schlug Cognito-Gruppen vor und begründete, warum sie für diese Anforderungen zur bestehenden Lösung passten.",
-          "Ich trieb diese Entscheidung voran, auch mit Blick darauf, wie der Projektmanager Benutzern später selbst Zugriffsrechte zuweisen konnte."
+          "Cognito-Gruppen als einzige Quelle für Nutzerrollen vorgeschlagen und die Lösung anschließend selbst konzipiert und umgesetzt.",
+          "Bestehende Datensätze in zwei Hasura-Datenbanken (Anwendung und Metriken) migriert und beide Portal-Apps auf die neue Rollenquelle umgestellt.",
+          "Rollen per Cognito-Pre-Authentication-Lambda in die Sitzung übernommen. Das ist ein pragmatischer Kompromiss, keine Best Practice; ich habe ihn im Team offen benannt und langfristig einen eigenen Autorisierungsdienst empfohlen."
         ],
         "resultLabel": "Ergebnis",
-        "result": "Die Lösung wurde mit Cognito-Gruppen umgesetzt. Benutzer und Zugriffsrechte blieben übersichtlich; der Projektmanager konnte Berechtigungen selbst zuweisen. Ein zusätzlicher Berechtigungsservice war dafür nicht nötig.",
+        "result": "Rollen liegen an einer Stelle, und der Projektmanager vergibt Zugriffe direkt, ohne zusätzlichen Service, der gebaut und betrieben werden muss.",
         "stack": [
-          "Amazon Cognito"
+          "Amazon Cognito",
+          "AWS Lambda",
+          "Hasura",
+          "GraphQL",
+          "Next.js"
+        ]
+      },
+      {
+        "id": "ninox",
+        "tag": "Qualitypool · Datensicherheit",
+        "title": "Geschäftskritische Dokumente aus Ninox verlagern, ohne eines zu verlieren",
+        "situation": "In der Ninox-Cloud-Datenbank gespeicherte Kundendokumente belasteten die Instanz stark, und eine Ansicht, auf die der Fachbereich angewiesen war, funktionierte nicht mehr. Die Dokumente sind geschäftskritisch: Keines durfte verloren gehen.",
+        "actions": [
+          "Das Projekt vollständig verantwortet: S3 wurde zum primären Speicher, jedes Dokument bleibt jederzeit aus Ninox abrufbar.",
+          "Die Migration vor jedem Löschen in Ninox auf Vollständigkeit geprüft.",
+          "Geänderte Dateien erkennt Ninox per Prüfsumme; Nutzer werden informiert und können die gespeicherte Datei per Knopfdruck neu importieren."
+        ],
+        "resultLabel": "Ergebnis",
+        "result": "Rund 90 % weniger abgerufene Daten von der Ninox-Instanz, und die wichtige Ansicht funktioniert wieder.",
+        "stack": [
+          "AWS S3",
+          "AWS CDK",
+          "Ninox"
         ]
       },
       {
@@ -365,16 +429,32 @@ export const work: Record<Locale, WorkText> = {
       {
         "id": "injixo",
         "tag": "InVision · Workforce-Management-SaaS (injixo)",
-        "title": "Contact-Center-Daten im großen Maßstab, von der Anbindung bis zur Prognose",
-        "situation": "injixo ist eine Workforce-Management-SaaS für Contact-Center mit Tausenden Kunden. Sie verarbeitet einen hohen, ständigen Datenstrom aus vielen verschiedenen ACDs – den Telefonanlagen, die Anrufe verteilen – und sagt vorher, wie viele Anrufe jedes Contact-Center bekommt.",
+        "title": "Contact-Center-Daten von der Anbindung über die Prognose bis zum Betrieb",
+        "situation": "injixo ist eine Workforce-Management-SaaS für Contact-Center mit Tausenden Kunden. Sie verarbeitet einen ständigen Datenstrom aus den Telefonanlagen (ACDs) der Kunden und sagt vorher, wie viele Anrufe jedes Contact-Center bekommt. Ich war in drei ihrer Teams.",
         "actions": [
-          "Im Integrationsteam Kundendaten aus vielen verschiedenen ACD-Systemen unter hoher Last in die Plattform gebracht.",
-          "Im Prognoseteam an der Vorhersage des eingehenden Anrufvolumens mitgearbeitet.",
-          "Altfunktionen in altem JavaScript für den eingestellten Internet Explorer erweitert und in die Cloud-Plattform migriert.",
-          "Danach im DevOps-Team gearbeitet sowie das Docebo-LMS und konfigurierbare Netzwerk-Zugriffsregeln ins Produkt integriert."
+          "Integrationsteam: Five9, Talkdesk, Zendesk und Sikom im Pair Programming mit einem Senior-Entwickler angebunden; unterschiedliche Formate und Datenströme nahezu in Echtzeit in ein gemeinsames Datenmodell überführt (Ruby on Rails). Einen Go-basierten Windows-Connector für ältere On-Premises-Anlagen gewartet.",
+          "Prognoseteam: an der Vorhersage des eingehenden Anrufvolumens mitgearbeitet – dem Teil des Produkts, der auf diesen Daten aufbaut.",
+          "DevOps-Team: auf der Kubernetes-Plattform an der Schnittstelle zwischen Entwicklung und Betrieb die notwendige Arbeit übernommen, für die kein Team Zeit hatte. Ein Alerting auf Service-Fehler gebaut, das uns per Mail informierte, wenn ein Service ausfiel – ein erster Schritt zu unternehmensweiten SLOs.",
+          "Performance-Probleme unter Last, Fehleranstiege nach Releases und Kundentickets mit Prometheus-Metriken und Logs in Kibana/Elasticsearch untersucht.",
+          "Außerdem: Ruby-Code in komplexen C++-Anwendungen (Entwicklung in einer eigenen VM, Rollout an alle Kunden), Migration von Internet-Explorer-JavaScript in die Cloud-Plattform und IP-Allowlisting pro Kundenkonto."
         ],
         "resultLabel": "Was es mir gebracht hat",
-        "result": "Ich kenne das Produkt von Ende zu Ende – von der Datenanbindung über die Prognose bis zum Betrieb – und bin es gewohnt, in Teams von 4 bis 10 Personen mit wechselnden Methoden und Menschen zu arbeiten."
+        "result": "Ich kenne das Produkt von Ende zu Ende – von der Datenanbindung über die Prognose bis zum Betrieb. Im DevOps-Team habe ich gelernt, wie klare, gut gestaltete Infrastruktur Produktteams neue Möglichkeiten gibt."
+      },
+      {
+        "id": "docebo",
+        "tag": "InVision · Produktintegration",
+        "title": "Eine Lernplattform im injixo-Branding",
+        "situation": "injixo-Nutzer sollten Schulungen absolvieren, ohne injixo zu verlassen, und das Produktteam brauchte Kontrolle darüber, welche Kurse jeder Kunde bekommt.",
+        "actions": [
+          "Das Docebo-LMS vollständig integriert und im injixo-Branding ausgeliefert, sodass Nutzer nicht sehen, dass Docebo die Schulungen ausführt.",
+          "Nutzer- und Kursdaten zwischen beiden Systemen synchron gehalten, damit das Produktteam einzelne Kurse direkt in injixo freigeben oder sperren kann."
+        ],
+        "resultLabel": "Ergebnis",
+        "result": "Schulungen laufen in injixo unter eigener Marke, und der Kurszugang wird aus dem Produkt gesteuert.",
+        "stack": [
+          "Docebo LMS"
+        ]
       },
       {
         "id": "onboarding",
@@ -383,11 +463,11 @@ export const work: Record<Locale, WorkText> = {
         "situation": "Neue Kolleg:innen und Azubis kommen in eine Codebasis mit vielen Integrationen. Allein aus dem Code lernt man die schwer.",
         "actions": [
           "Mit ihnen im Pair an echten Tickets arbeiten, statt nur Doku zu übergeben.",
-          "Erklären, wie die Teile zusammenhängen – von der Oberfläche über die APIs bis zur Infrastruktur.",
+          "Meinen Lösungsansatz erklären und zeigen, wie die angebundenen Systeme zusammenhängen – von der Oberfläche über die APIs bis zur Infrastruktur.",
           "Reviews geben, die das Warum erklären, nicht nur das Was."
         ],
         "resultLabel": "Wo es angefangen hat",
-        "result": "In meiner eigenen Ausbildung habe ich zusammen mit einem anderen Azubi eine API für eine interne Wall-Installation erweitert. So habe ich gelernt – und so helfe ich gern."
+        "result": "In meiner Ausbildung habe ich zusammen mit einem anderen Azubi einen WebSocket-Server in Crystal für die LED-Wand gebaut, sodass sich die Wand wie eine 2D-Fläche live umprogrammieren ließ. So habe ich gelernt – und so helfe ich gern."
       }
     ],
     "ossQuestion": "Experimente, die meine Arbeit geprägt haben",
@@ -397,17 +477,20 @@ export const work: Record<Locale, WorkText> = {
       "In meinem damaligen Unternehmen schlug ich außerdem vor, KI mit festgelegten Regeln auf neue Pull Requests anzuwenden, um Anti-Patterns zu finden. Das war ein Vorschlag, kein eingeführtes System."
     ],
     "soloTitle": "Ausgewählte eigenständige Arbeiten",
-    "soloIntro": "Diese Arbeiten entstehen in meiner eigenen Zeit. Meine berufliche Rolle hat Vorrang. Die Auswahl zeigt Ergebnisse und Erfahrungen aus Produktentwicklung, Anleitungen und Kundenwebsites.",
+    "soloIntro": "Diese Arbeiten entstehen in meiner eigenen Zeit. Meine berufliche Rolle hat Vorrang. Die Auswahl zeigt ein Produkt, das ich allein betreibe, Anleitungen zum Einsatz von KI und Websites, die ich für Freunde eingerichtet habe.",
     "projects": [
       {
         "title": "TrackDemos",
-        "meta": "Seit 03.2026 · Web live · iOS und Android in Store-Prüfung",
+        "meta": "Seit 03.2026 · über 40 registrierte Nutzer · Web live · iOS und Android in Store-Prüfung",
         "url": "https://trackdemos.com",
-        "text": "Ich mache selbst Musik und wollte unfertige Aufnahmen privat teilen können. Daraus entstand TrackDemos, entwickelt mit KI-Unterstützung.",
+        "text": "Ich mache selbst Musik und wollte unfertige Aufnahmen privat mit Freunden teilen können. TrackDemos ist dieses Produkt. Ich habe es allein konzipiert, entwickelt und betreibe es – mit KI-Unterstützung und einem Review-Prozess, für den ich geradestehe.",
         "details": [
-          "Mein Beitrag: Produktidee, Workflows und Verantwortung für die Umsetzung über Web-App, mobile Apps und Backend hinweg.",
-          "Technik: React Native (Expo), Next.js und PostgreSQL (Supabase). Zugriffe werden über Datenbankregeln gesteuert, Medien über signierte CloudFront-URLs ausgeliefert.",
-          "Stand 09.12.2026: Die Web-Version ist vollständig veröffentlicht. Die iOS- und Android-Versionen werden derzeit von Apple und Google geprüft."
+          "Nutzung: über 40 registrierte Nutzer, Hunderte Wiedergaben pro Monat und regelmäßige Uploads einer festen Gruppe von Musikern.",
+          "Technik: Next.js-Web-App und API auf AWS ECS/Fargate, React-Native-Apps (Expo) für iOS und Android, PostgreSQL (Supabase), Abos über RevenueCat (App Store, Google Play, Web), sechs Sprachen.",
+          "Autorisierung in der Datenbank: Row-Level Security in PostgreSQL ist die Zugriffsgrenze. Freunde erhalten Rechte pro Song (anhören, kommentieren, herunterladen, …), die mit der Freundschaft erlöschen; der Admin-Client ist auf eine in CI geprüfte Allowlist beschränkt, Zugriffsregeln sind mit SQL-Tests abgesichert.",
+          "Medien-Pipeline (AWS CDK): Eine Lambda mit ffmpeg erzeugt aus privaten S3-Originalen AAC-Versionen und Wellenformen, Fehler landen in einer SQS-Dead-Letter-Queue, Wiedergabe über CloudFront-URLs mit 15 Minuten Gültigkeit.",
+          "KI mit Limit-Gate: Whisper-Transkription und GPT-4o-mini-Tagging für Pro-Nutzer hinter einer Postgres-Funktion mit Transaktionssperre pro Nutzer, Monats- und Tageskontingent und höchstens drei parallelen Jobs.",
+          "Prozess: Änderungen werden regelbasiert Risikostufen zugeordnet; Änderungen an Autorisierung, Abrechnung und Migrationen brauchen einen schriftlichen Plan, ein unabhängiges KI-Security-Review und meine Freigabe."
         ]
       },
       {
@@ -422,12 +505,11 @@ export const work: Record<Locale, WorkText> = {
         ]
       },
       {
-        "title": "Websites für zwei Kunden",
-        "meta": "Kundenprojekte · Erstellung und anschließende Pflege",
-        "text": "Für zwei Kunden habe ich Websites und die technische Einrichtung dahinter aufgebaut. Dazu gehören Hosting, Google-SEO und die anschließende Pflege.",
+        "title": "Websites für zwei Freunde",
+        "meta": "Unentgeltlich · Einrichtung, Hosting und Google-SEO",
+        "text": "Für zwei Freunde habe ich kostenlos Websites gebaut, inklusive technischer Einrichtung, Hosting und Suchmaschinenoptimierung.",
         "details": [
-          "Mein Beitrag: Die Websites und ihren Betrieb zusammen betreuen, von der Einrichtung bis zu späteren Änderungen.",
-          "Schwerpunkt: Nutzbare Webpräsenzen langfristig pflegen und über die Google-Suche auffindbar machen."
+          "Mein Beitrag: Einrichtung, Hosting und Auffindbarkeit über die Google-Suche."
         ]
       }
     ],

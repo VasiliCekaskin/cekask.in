@@ -21,6 +21,8 @@ export const profile: Profile = {
 
   email: "vasili@cekask.in",
 
+  phone: "+49 176 439 509 21",
+
   social: {
     github: {
       label: "GitHub",

@@ -4,12 +4,20 @@ import { mailHref } from "@/components/mailto";
 import { getContent, profile } from "@/content";
 import type { CvEntry } from "@/content/types";
 import type { Locale } from "@/i18n/config";
-import { PrintButton } from "./PrintButton";
 import styles from "./Cv.module.css";
 
-/** The whole home page: a plain, printable CV. */
+/** Renders `**lead-in:**` markup from the CV content as bold text. */
+function rich(text: string) {
+  return text
+    .split(/(\*\*[^*]+\*\*)/)
+    .map((part, i) =>
+      part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
+    );
+}
+
+/** The CV page: the same content as the downloadable PDF CV, in the same order. */
 export function Cv({ locale }: { locale: Locale }) {
-  const { site, facts, cv, ui } = getContent(locale);
+  const { site, cv, ui } = getContent(locale);
   const mailto = mailHref(cv.mailSubject);
   const links = [profile.social.linkedin, profile.social.github].filter((l) => l.url);
 
@@ -33,7 +41,7 @@ export function Cv({ locale }: { locale: Locale }) {
           {e.points.length > 0 && (
             <ul className={styles.points}>
               {e.points.map((p) => (
-                <li key={p}>{p}</li>
+                <li key={p}>{rich(p)}</li>
               ))}
             </ul>
           )}
@@ -62,13 +70,9 @@ export function Cv({ locale }: { locale: Locale }) {
             <h1 id="cv-name" className={styles.name}>
               {profile.name}
             </h1>
-            <p className={styles.role}>
-              {site.role} · {site.location}
-            </p>
+            <p className={styles.role}>{cv.headline}</p>
           </div>
         </div>
-
-        <p className={styles.headline}>{site.headline}</p>
 
         <div className={styles.headBar}>
           <AvailabilityFlag show={profile.openToWork} text={site.availability} />
@@ -78,18 +82,11 @@ export function Cv({ locale }: { locale: Locale }) {
                 {cv.mailButton}
               </a>
             )}
-            <PrintButton label={cv.printButton} />
+            <a href={cv.pdf.href} download className="button button-secondary">
+              {cv.pdf.label}
+            </a>
           </div>
         </div>
-
-        <dl className={styles.facts} aria-label={ui.factsLabel}>
-          {facts.map((f) => (
-            <div key={f.value} className={styles.fact}>
-              <dt className={styles.factValue}>{f.value}</dt>
-              <dd className={styles.factLabel}>{f.label}</dd>
-            </div>
-          ))}
-        </dl>
       </header>
 
       {/* The sidebar comes first in the source so it prints above the timeline;
@@ -106,6 +103,11 @@ export function Cv({ locale }: { locale: Locale }) {
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>
                 </li>
               )}
+              {profile.phone && (
+                <li>
+                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+                </li>
+              )}
               {links.map((l) => (
                 <li key={l.label}>
                   <a href={l.url!} target="_blank" rel="noopener noreferrer">
@@ -114,6 +116,12 @@ export function Cv({ locale }: { locale: Locale }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={cv.aiLink.url} target="_blank" rel="noopener noreferrer">
+                  {cv.aiLink.label}
+                  <span className="visually-hidden">{ui.newTab}</span>
+                </a>
+              </li>
               <li>{site.location}</li>
             </ul>
           </section>
@@ -160,18 +168,18 @@ export function Cv({ locale }: { locale: Locale }) {
             </div>
           </section>
 
-          <section aria-labelledby="cv-experience" className={styles.section}>
-            <h2 id="cv-experience" className={styles.h2}>
-              {cv.experienceTitle}
-            </h2>
-            {timeline(cv.experience)}
-          </section>
-
           <section aria-labelledby="cv-projects" className={styles.section}>
             <h2 id="cv-projects" className={styles.h2}>
               {cv.projectsTitle}
             </h2>
             {timeline(cv.projects)}
+          </section>
+
+          <section aria-labelledby="cv-experience" className={styles.section}>
+            <h2 id="cv-experience" className={styles.h2}>
+              {cv.experienceTitle}
+            </h2>
+            {timeline(cv.experience)}
           </section>
 
           <section aria-labelledby="cv-education" className={styles.section}>
