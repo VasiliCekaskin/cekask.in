@@ -5,24 +5,24 @@ import type { CvText, Fact } from "../types";
 export const facts: Fact[] = [
   {
     "value": "Since 2019",
-    "label": "Including apprenticeship; software engineer since 02.2022"
+    "label": "Building software, including apprenticeship; engineer since 02.2022"
   },
   {
     "value": "AWS in production",
-    "label": "CDK, ECS/Fargate, Lambda, DynamoDB, Cognito, S3"
+    "label": "CDK, Lambda, ECS/Fargate, DynamoDB, Cognito, S3"
   },
   {
-    "value": "Own product live",
-    "label": "TrackDemos: web, iOS and Android, 40+ registered users"
+    "value": "AI engineering",
+    "label": "IncidentLab: Bedrock agent with RAG and my own MCP server"
   }
 ];
 
 export const cv: CvText = {
   "eyebrow": "Curriculum vitae",
-  "headline": "Software Engineer · TypeScript · AWS · Product development",
+  "headline": "Software Engineer | Full-Stack & Cloud Engineering",
   "summaryTitle": "Profile",
   "summary": [
-    "Software engineer since 2019 (including apprenticeship), focused on end-to-end product development, AWS and system integration. Experience with business-critical applications from requirement to operation, architecture decisions and onboarding junior developers. Designed, built and launched my own product, TrackDemos, with database-level authorization, media processing and AI integration."
+    "Software engineer focused on full-stack and cloud engineering: TypeScript, React, Next.js, Node.js and AWS with CDK. Since 01.2024 in the Hypoport group (Qualitypool GmbH, later 1Blick GmbH) in a six-person team, before that enterprise SaaS at InVision AG; building software since 2019, including my apprenticeship. Current personal project: IncidentLab, AI-assisted root-cause analysis with AWS Bedrock, RAG and my own MCP server."
   ],
   "contactTitle": "Contact",
   "mailSubject": "Your CV on cekask.in",
@@ -38,59 +38,30 @@ export const cv: CvText = {
   "skillsTitle": "Technical skills",
   "skills": [
     {
-      "group": "Languages & frameworks",
+      "group": "Strong",
       "items": [
         "TypeScript",
         "JavaScript",
-        "SQL",
-        "Ruby/Rails",
         "React",
         "Next.js",
-        "Mantine",
-        "React Native/Expo",
-        "Go (maintenance)",
-        "Crystal (experimental)"
-      ]
-    },
-    {
-      "group": "AWS & infrastructure",
-      "items": [
-        "CDK",
-        "ECS/Fargate",
-        "Lambda",
-        "S3",
-        "SQS",
-        "CloudFront",
+        "Node.js",
+        "AWS (cloud architecture, CDK)",
+        "PostgreSQL",
         "DynamoDB",
-        "Cognito",
-        "CloudWatch",
-        "Docker",
-        "Kubernetes (working knowledge)"
-      ]
-    },
-    {
-      "group": "Data & interfaces",
-      "items": [
-        "PostgreSQL (RLS)",
-        "Hasura",
-        "GraphQL",
         "REST",
-        "Whisper",
-        "GPT-4o-mini"
+        "GraphQL",
+        "AI-assisted development and LLM integration"
       ]
     },
     {
-      "group": "Operations & quality",
+      "group": "Good",
       "items": [
-        "Prometheus",
-        "Kibana/Elasticsearch",
-        "GitHub Actions",
-        "EAS",
-        "Jest",
-        "Playwright",
-        "Cypress",
-        "Code reviews",
-        "AI-assisted development"
+        "React Native",
+        "Expo",
+        "Docker",
+        "AWS Bedrock",
+        "RAG (retrieval-augmented generation)",
+        "MCP (Model Context Protocol)"
       ]
     }
   ],
@@ -98,77 +69,78 @@ export const cv: CvText = {
   "experience": [
     {
       "period": "01.2024 – present",
-      "title": "Software Engineer · Qualitypool GmbH (Hypoport group)",
-      "place": "Mortgage and insurance",
+      "title": "Software Engineer · Hypoport group: Qualitypool GmbH, later 1Blick GmbH",
+      "place": "Mortgage & insurance · AWS, Next.js, Claude Code · Six-person team working in holacracy",
       "points": [
-        "**Digital self-disclosure:** Owned and built in pairing with a junior developer; led the architecture for DynamoDB sessions and white-label URLs per broker. The Next.js app on ECS/Fargate replaces manual data entry in Europace with automatic case creation.",
-        "**Ninox document migration:** Migrated business-critical documents to S3 on my own responsibility: around 90 % less data fetched, central view usable again. Completeness check before every deletion and checksums for changed files.",
-        "**Role model for MYQ:** Introduced Cognito groups as the central source of roles, migrated two Hasura databases and switched both portal apps over. Roles carried over via a pre-authentication Lambda; recommended a separate authorization service as the long-term solution.",
-        "**Platform & integrations:** AWS CDK services for scheduled API data jobs, S3 backups and 2FA-protected reports and exports; code reviews and make-or-buy assessments in a self-organizing team.",
-        "**Frontend & mobile:** MYQ and GraphQL backoffice features; migration from Chakra UI to Mantine, React/Next.js upgrades with tests and CI. Features and Expo upgrades in customer and partner apps; store releases via GitHub Actions/EAS."
+        "**Partner portal MYQ:** Developed further for more than 5,000 users: Next.js with Mantine UI and Clean Architecture, usage analytics, and a back office for content management with Hasura, PostgreSQL and GraphQL.",
+        "**Digital self-disclosure:** Built with Next.js, ECS/Fargate and DynamoDB; automatic case creation in Europace; architecture and pairing with a junior developer.",
+        "**Data migration & permissions:** Ninox document migration to S3 with around 90 % less data fetched; checksums and completeness checks. Central role model with Cognito and migration of two Hasura databases.",
+        "**API integrations & data jobs:** Automated data processing via APIs (Europace, Ninox) with scheduled AWS Lambda jobs; monitoring of S3 exports, document delivery to sales, backups and protected reports.",
+        "**Cloud platform & CI/CD:** Development across almost all services of the Lerna monorepo; infrastructure with AWS CDK, CI/CD with CodeBuild, build and dependency maintenance, framework upgrades and Expo releases.",
+        "**Working style & collaboration:** Priority-driven, self-directed ticket work and code reviews; coordination with business departments and group companies, technical assessment of third-party software (make or buy)."
       ]
     },
     {
       "period": "02.2022 – 11.2023",
       "title": "Software Engineer · InVision AG",
-      "place": "Workforce-management SaaS injixo",
+      "place": "Enterprise SaaS (injixo) · Microservices, Ruby on Rails, Kubernetes · Cross-team development",
       "points": [
-        "**ACD integrations:** Integrated Five9, Talkdesk, Zendesk and Sikom in pairing with a senior engineer. Brought heterogeneous near-real-time data streams into one data model, mainly with Ruby on Rails; the foundation for forecasts and staff scheduling in a product with thousands of customers. Maintained a Go connector for legacy on-premises systems.",
-        "**Production operations & observability:** Investigated load problems and error spikes after releases with Prometheus and Kibana/Elasticsearch; worked with DevOps on the Kubernetes platform, availability measurement and SLOs.",
-        "**Learning platform:** Fully integrated Docebo into injixo; trainings under injixo's own branding, synchronization of user and course data, and enabling or blocking individual courses in the product.",
-        "**Account security & legacy:** Implemented configurable IP allowlisting; shipped Ruby code in legacy C++ systems through the existing deployment process and migrated Internet Explorer JavaScript functionality to the cloud platform."
-      ]
-    },
-    {
-      "period": "08.2019 – 02.2022",
-      "title": "Apprenticeship · IT Specialist, Application Development",
-      "place": "InVision AG, Düsseldorf",
-      "points": [
-        "**Forecast backtesting:** Built a premium feature for a paying customer, used after release: schema-validated API endpoint in front of Python forecasting models, comparison of forecast and actual ACD call volume, and a chart with client-side caching.",
-        "**Experimental API integration:** Built a WebSocket server in Crystal for an LED wall to control individual color values live."
+        "**ACD integrations:** Connected Five9, Talkdesk, Zendesk and Sikom with Ruby on Rails; maintained a Go connector.",
+        "**Production operations & observability:** Error analysis and availability measurement with Prometheus, Kibana/Elasticsearch and Kubernetes.",
+        "**Learning platform integration:** Integrated Docebo into injixo; synchronized user and course data and controlled course access.",
+        "**Identity & access management:** Implemented a SAML 2.0 integration based on the official OASIS specification; IP allowlisting and legacy migration."
       ]
     }
   ],
   "projectsTitle": "Selected project",
   "projects": [
     {
-      "period": "Since 03.2026",
-      "title": "TrackDemos · Platform for private music demos",
-      "place": "Live product: trackdemos.com · Next.js, Expo, Supabase, AWS CDK, RevenueCat",
-      "url": "https://trackdemos.com",
+      "period": "12.2026",
+      "title": "IncidentLab · AI-assisted root-cause analysis · Personal project",
+      "place": "Live demo: incidentlab.cekask.in · Code: github.com/VasiliCekaskin/incidentlab · AWS, RAG, MCP",
+      "url": "https://incidentlab.cekask.in",
       "points": [
-        "**Product & usage:** Designed, built and run on my own; over 40 registered users, hundreds of plays per month, regular uploads, six languages. Web and API on ECS/Fargate, iOS and Android with Expo; cross-platform subscriptions via RevenueCat. Web live, apps in store review (12/2026).",
-        "**Authorization:** Fine-grained per-song permissions via PostgreSQL row-level security, access revoked automatically when a friendship ends; SQL security tests and a CI-checked allowlist for service-role access.",
-        "**Media pipeline:** AWS Lambda and ffmpeg create AAC files and waveforms from private S3 originals. Error handling via SQS DLQ; CloudFront URLs valid for 15 minutes.",
-        "**AI & cost control:** Whisper and GPT-4o-mini for Pro users; per-user transaction locks in PostgreSQL with daily and monthly quotas and at most three parallel jobs. Critical changes require a written plan, a separate AI review and my own approval."
+        "Web application for analysing IT incidents: a language model evaluates context information and helps narrow down possible root causes.",
+        "RAG pipeline that searches for relevant context knowledge and provides it to the AI analysis.",
+        "Own MCP server as a standardized interface for accessing tools and data sources. Application deployed on AWS."
       ]
     }
   ],
-  "educationTitle": "Further education",
+  "educationTitle": "Education & training",
   "education": [
     {
+      "period": "08.2019 – 02.2022",
+      "title": "IT Specialist for Application Development (Fachinformatiker)",
+      "place": "InVision AG, Düsseldorf · Apprenticeship",
+      "points": [
+        "Forecast backtesting as a premium feature: API integration of Python forecasting models, forecast vs. actual comparison and client-side caching.",
+        "Experimental WebSocket server in Crystal for controlling an LED wall live."
+      ]
+    },
+    {
       "period": "08.2018 – 08.2019",
-      "title": "Fachabitur (entrance qualification, university of applied sciences)",
+      "title": "Fachabitur (entrance qualification for universities of applied sciences)",
       "place": "Franz-Jürgens-Berufskolleg, Düsseldorf",
       "points": []
     },
     {
       "period": "08.2015 – 04.2018",
-      "title": "Apprenticeship as industrial mechanic",
-      "place": "BKS GmbH, Velbert",
+      "title": "Industrial mechanic",
+      "place": "BKS GmbH, Velbert · Apprenticeship",
       "points": []
     },
     {
       "period": "08.2009 – 07.2015",
-      "title": "Fachoberschulreife mit Qualifikationsvermerk (FOR-Q)",
-      "place": "Käthe-Kollwitz-Realschule, Ratingen",
+      "title": "Fachoberschulreife with qualification for upper secondary school",
+      "place": "Käthe-Kollwitz-Realschule",
       "points": []
     }
   ],
   "languagesTitle": "Languages",
   "languages": [
-    "German (native)",
-    "English and Russian (fluent)"
+    "German – native",
+    "English – fluent",
+    "Russian – fluent"
   ],
   "photoAlt": "Portrait of Vasili Cekaskin"
 };

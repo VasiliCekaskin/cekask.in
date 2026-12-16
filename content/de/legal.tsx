@@ -106,8 +106,9 @@ export function DatenschutzText() {
       <p>
         Keine dieser Websites setzt Cookies, und alle kommen ohne Tracking, Analyse-Tools,
         Kontaktformulare und Werbung aus. Ich selbst erhebe über diese Websites keine
-        personenbezogenen Daten. Im Folgenden steht, welche Daten beim Hosting technisch anfallen,
-        was in Ihrem Browser gespeichert wird und warum.
+        personenbezogenen Daten, mit einer Ausnahme: der Live-Demo auf incidentlab.cekask.in (Abschnitt
+        2a). Im Folgenden steht, welche Daten beim Hosting technisch anfallen, was in Ihrem Browser
+        gespeichert wird und warum.
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -123,7 +124,8 @@ export function DatenschutzText() {
 
       <h2>2. Hosting und Server-Logfiles</h2>
       <p>
-        Alle diese Websites werden bei <Value value={hosting.provider} missing="Hosting-Anbieter" />
+        Alle diese Websites außer incidentlab.cekask.in (siehe Abschnitt 2a) werden bei{" "}
+        <Value value={hosting.provider} missing="Hosting-Anbieter" />
         {hosting.address && <> ({hosting.address})</>} gehostet. Beim Aufruf einer Seite verarbeitet
         der Hosting-Anbieter technisch notwendige Daten, insbesondere:
       </p>
@@ -155,6 +157,46 @@ export function DatenschutzText() {
             .
           </>
         )}
+      </p>
+
+      <h2>2a. incidentlab.cekask.in: Hosting bei AWS und die Live-Demo</h2>
+      <p>
+        incidentlab.cekask.in (IncidentLab) wird bei Amazon Web Services EMEA SARL (38 Avenue John F.
+        Kennedy, L-1855 Luxemburg) in der Region Frankfurt gehostet und über das Netzwerk von Amazon
+        CloudFront ausgeliefert. Beim Aufruf verarbeitet AWS dieselben technisch notwendigen Daten
+        wie in Abschnitt 2 genannt, um die Seite auszuliefern. CloudFront-Zugriffsprotokolle habe ich
+        nicht aktiviert.
+      </p>
+      <p>
+        <strong>Live-Demo.</strong> Wenn Sie eine Untersuchung starten, werden die gewählten
+        Einstellungen und ein Text, den Sie optional in das Feld „Prompt Injection“ eingeben, von AWS
+        Lambda verarbeitet und an Amazon Bedrock gesendet. Dort führt AWS KI-Modelle von Anthropic,
+        Amazon, Mistral AI und Moonshot AI aus. Die meisten Modelle laufen innerhalb der EU. Zwei
+        Modelle (Amazon Ergo und Kimi K3.1 von Moonshot AI) bietet AWS nur über regionsübergreifende
+        globale Inferenz an: Wenn Sie eines davon wählen, kann AWS die Anfrage in einer Region
+        außerhalb der EU verarbeiten; die Demo weist bei der Auswahl darauf hin. Nach Angaben von AWS speichert Amazon Bedrock
+        diese Eingaben nicht und nutzt sie nicht zum Training von Modellen. Bitte geben Sie in das
+        Textfeld keine personenbezogenen Daten ein.
+      </p>
+      <p>
+        <strong>Schutz vor Missbrauch.</strong> Um die Zahl der Durchläufe pro Besucher zu begrenzen,
+        wird ein gesalzener Einweg-Hash Ihrer IP-Adresse mit einem Zähler in Amazon DynamoDB
+        gespeichert. Der Eintrag läuft nach zwei Stunden ab und wird dann automatisch gelöscht (bei AWS
+        in der Regel innerhalb weniger Tage). Die IP-Adresse selbst wird nicht
+        gespeichert. Für Betrieb und Sicherheit wird jeder Durchlauf ohne Ihre IP-Adresse in Amazon
+        CloudWatch protokolliert (Szenario, Modell, Token-Zahlen, geschätzte Kosten, Dauer und die
+        Werkzeugaufrufe des KI-Agenten) und nach 30 Tagen gelöscht.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, die
+        Demo sicher anzubieten und sie vor Missbrauch und unerwarteten Kosten zu schützen. AWS ist ein
+        US-Unternehmen, daher ist eine Übermittlung personenbezogener Daten in die USA nicht
+        auszuschließen. Sie stützt sich auf das EU-US Data Privacy Framework und ergänzend auf die
+        EU-Standardvertragsklauseln. Weitere Informationen:{" "}
+        <a href="https://aws.amazon.com/de/privacy/" target="_blank" rel="noopener noreferrer">
+          Datenschutzhinweis von AWS
+        </a>
+        .
       </p>
 
       <h2>3. Speicherung in Ihrem Browser (Cookie-Einstellungen)</h2>

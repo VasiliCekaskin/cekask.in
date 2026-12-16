@@ -5,24 +5,24 @@ import type { CvText, Fact } from "../types";
 export const facts: Fact[] = [
   {
     "value": "Seit 2019",
-    "label": "Einschließlich Ausbildung; Softwareentwickler seit 02.2022"
+    "label": "Softwareentwicklung einschließlich Ausbildung; Entwickler seit 02.2022"
   },
   {
     "value": "AWS in Produktion",
-    "label": "CDK, ECS/Fargate, Lambda, DynamoDB, Cognito, S3"
+    "label": "CDK, Lambda, ECS/Fargate, DynamoDB, Cognito, S3"
   },
   {
-    "value": "Eigenes Produkt live",
-    "label": "TrackDemos: Web, iOS und Android, über 40 registrierte Nutzer"
+    "value": "KI-Engineering",
+    "label": "IncidentLab: Bedrock-Agent mit RAG und eigenem MCP-Server"
   }
 ];
 
 export const cv: CvText = {
   "eyebrow": "Lebenslauf",
-  "headline": "Softwareentwickler · TypeScript · AWS · Produktentwicklung",
+  "headline": "Softwareentwickler | Full-Stack & Cloud Engineering",
   "summaryTitle": "Profil",
   "summary": [
-    "Softwareentwickler seit 2019 (einschließlich Ausbildung) mit Schwerpunkt auf End-to-End-Produktentwicklung, AWS und Systemintegration. Erfahrung mit geschäftskritischen Anwendungen von der Anforderung bis zum Betrieb, Architekturentscheidungen und der Einarbeitung von Junior-Entwicklern. Mit TrackDemos ein eigenes Produkt mit Datenbankautorisierung, Medienverarbeitung und KI-Integration konzipiert, entwickelt und in Betrieb genommen."
+    "Softwareentwickler mit Schwerpunkt Full-Stack und Cloud Engineering: TypeScript, React, Next.js, Node.js und AWS mit CDK. Seit 01.2024 in der Hypoport-Gruppe (Qualitypool GmbH, später 1Blick GmbH) in einem sechsköpfigen Team, davor Enterprise-SaaS bei der InVision AG; Softwareentwicklung seit 2019 einschließlich Ausbildung. Aktuelles Eigenprojekt: IncidentLab, eine KI-gestützte Ursachenanalyse mit AWS Bedrock, RAG und eigenem MCP-Server."
   ],
   "contactTitle": "Kontakt",
   "mailSubject": "Ihr Lebenslauf auf cekask.in",
@@ -38,59 +38,30 @@ export const cv: CvText = {
   "skillsTitle": "Technische Kenntnisse",
   "skills": [
     {
-      "group": "Sprachen & Frameworks",
+      "group": "Fundierte Kenntnisse",
       "items": [
         "TypeScript",
         "JavaScript",
-        "SQL",
-        "Ruby/Rails",
         "React",
         "Next.js",
-        "Mantine",
-        "React Native/Expo",
-        "Go (Wartung)",
-        "Crystal (experimentell)"
-      ]
-    },
-    {
-      "group": "AWS & Infrastruktur",
-      "items": [
-        "CDK",
-        "ECS/Fargate",
-        "Lambda",
-        "S3",
-        "SQS",
-        "CloudFront",
+        "Node.js",
+        "AWS (Cloud-Architektur, CDK)",
+        "PostgreSQL",
         "DynamoDB",
-        "Cognito",
-        "CloudWatch",
-        "Docker",
-        "Kubernetes (Praxisgrundlagen)"
-      ]
-    },
-    {
-      "group": "Daten & Schnittstellen",
-      "items": [
-        "PostgreSQL (RLS)",
-        "Hasura",
-        "GraphQL",
         "REST",
-        "Whisper",
-        "GPT-4o-mini"
+        "GraphQL",
+        "KI-gestützte Entwicklung und LLM-Integration"
       ]
     },
     {
-      "group": "Betrieb & Qualität",
+      "group": "Gute Kenntnisse",
       "items": [
-        "Prometheus",
-        "Kibana/Elasticsearch",
-        "GitHub Actions",
-        "EAS",
-        "Jest",
-        "Playwright",
-        "Cypress",
-        "Code Reviews",
-        "KI-gestützte Entwicklung"
+        "React Native",
+        "Expo",
+        "Docker",
+        "AWS Bedrock",
+        "RAG (Retrieval-Augmented Generation)",
+        "MCP (Model Context Protocol)"
       ]
     }
   ],
@@ -98,54 +69,54 @@ export const cv: CvText = {
   "experience": [
     {
       "period": "01.2024 – heute",
-      "title": "Softwareentwickler · Qualitypool GmbH (Hypoport-Gruppe)",
-      "place": "Baufinanzierung und Versicherung",
+      "title": "Softwareentwickler · Hypoport-Gruppe: Qualitypool GmbH, später 1Blick GmbH",
+      "place": "Baufinanzierung & Versicherung · AWS, Next.js, Claude Code · Sechsköpfiges Team in Holakratie",
       "points": [
-        "**Digitale Selbstauskunft:** Im Pairing mit einem Junior-Entwickler verantwortet und umgesetzt; Architektur für DynamoDB-Sitzungen und White-Label-URLs pro Vermittler geleitet. Die Next.js-App auf ECS/Fargate ersetzt die manuelle Datenerfassung in Europace durch automatische Vorgangsanlage.",
-        "**Ninox-Dokumentenmigration:** Geschäftskritische Dokumente eigenverantwortlich nach S3 migriert: rund 90 % weniger abgerufene Daten, zentrale Ansicht wieder nutzbar. Vollständigkeitsprüfung vor jeder Löschung und Prüfsummen für geänderte Dateien.",
-        "**Rollenmodell für MYQ:** Cognito-Gruppen als zentrale Rollenquelle eingeführt, zwei Hasura-Datenbanken migriert und beide Portal-Apps umgestellt. Rollen via Pre-Authentication-Lambda übernommen; als langfristige Lösung einen separaten Autorisierungsdienst empfohlen.",
-        "**Plattform & Integrationen:** AWS-CDK-Services für geplante API-Datenjobs, S3-Backups und 2FA-geschützte Reports und Exporte; Code Reviews und Make-or-Buy-Bewertungen im selbstorganisierten Team.",
-        "**Frontend & Mobile:** MYQ- und GraphQL-Backoffice-Features; Migration Chakra UI zu Mantine, React-/Next.js-Upgrades mit Tests und CI. Features und Expo-Upgrades in Kunden- und Partner-Apps; Store-Releases über GitHub Actions/EAS."
+        "**Vertriebspartnerportal MYQ:** Für über 5.000 Nutzer weiterentwickelt: Next.js mit Mantine UI und Clean Architecture, Nutzungsanalysen sowie Backoffice zur Inhaltspflege mit Hasura, PostgreSQL und GraphQL.",
+        "**Digitale Selbstauskunft:** Entwicklung mit Next.js, ECS/Fargate und DynamoDB; automatische Vorgangsanlage in Europace, Architektur und Pairing mit einem Junior-Entwickler.",
+        "**Datenmigration & Berechtigungen:** Ninox-Dokumentenmigration nach S3 mit rund 90 % weniger abgerufenen Daten; Prüfsummen und Vollständigkeitskontrollen. Zentrales Rollenmodell mit Cognito und Migration zweier Hasura-Datenbanken.",
+        "**API-Integrationen & Datenjobs:** Automatisierte Datenverarbeitung über APIs (Europace, Ninox) mit zeitgesteuerten AWS-Lambda-Jobs; Überwachung von S3-Exporten, Dokumentenversand an den Vertrieb, Backups und geschützte Reports.",
+        "**Cloud-Plattform & CI/CD:** Entwicklung über nahezu alle Services des Lerna-Monorepos hinweg; Infrastruktur mit AWS CDK, CI/CD mit CodeBuild, Build- und Abhängigkeitspflege, Framework-Upgrades und Expo-Releases.",
+        "**Arbeitsweise & Zusammenarbeit:** Prioritätsorientierte, eigenverantwortliche Ticketbearbeitung und Code Reviews; Abstimmung mit Fachbereichen und Konzerngesellschaften, technische Bewertung von Drittsoftware (Make-or-Buy)."
       ]
     },
     {
       "period": "02.2022 – 11.2023",
       "title": "Softwareentwickler · InVision AG",
-      "place": "Workforce-Management-SaaS injixo",
+      "place": "Enterprise-SaaS (injixo) · Microservices, Ruby on Rails, Kubernetes · Teamübergreifende Entwicklung",
       "points": [
-        "**ACD-Integrationen:** Five9, Talkdesk, Zendesk und Sikom im Pairing mit einem Senior-Entwickler angebunden. Heterogene Datenströme nahezu in Echtzeit in ein einheitliches Datenmodell überführt, überwiegend mit Ruby on Rails; Grundlage für Prognosen und Personalplanung bei einem Produkt mit Tausenden Kunden. Go-Connector für ältere On-Premises-Anlagen gewartet.",
-        "**Produktionsbetrieb & Observability:** Lastprobleme und Fehleranstiege nach Releases mit Prometheus und Kibana/Elasticsearch untersucht; mit DevOps an Kubernetes-Plattform, Verfügbarkeitsmessung und SLOs gearbeitet.",
-        "**Lernplattform:** Docebo vollständig in injixo integriert; Schulungen im eigenen Branding, Synchronisation von Nutzer- und Kursdaten sowie Freigabe und Sperrung einzelner Kurse im Produkt.",
-        "**Kontosicherheit & Legacy:** Konfigurierbares IP-Allowlisting implementiert; Ruby-Code in C++-Altsystemen über bestehenden Deployment-Prozess ausgeliefert und IE-JavaScript-Funktionen in die Cloud-Plattform migriert."
-      ]
-    },
-    {
-      "period": "08.2019 – 02.2022",
-      "title": "Ausbildung · Fachinformatiker Anwendungsentwicklung",
-      "place": "InVision AG, Düsseldorf",
-      "points": [
-        "**Forecast-Backtesting:** Premiumfunktion für einen zahlenden Kunden entwickelt und nach Release genutzt: schema-validierter API-Endpunkt vor Python-Prognosemodellen, Vergleich von Prognose und tatsächlichem ACD-Anrufvolumen sowie Diagramm mit clientseitigem Caching.",
-        "**Experimentelle API-Integration:** WebSocket-Server in Crystal für eine LED-Wand zur Live-Steuerung einzelner Farbwerte entwickelt."
+        "**ACD-Integrationen:** Anbindung von Five9, Talkdesk, Zendesk und Sikom mit Ruby on Rails; Wartung eines Go-Connectors.",
+        "**Produktionsbetrieb & Observability:** Fehleranalyse und Verfügbarkeitsmessung mit Prometheus, Kibana/Elasticsearch und Kubernetes.",
+        "**Lernplattform-Integration:** Docebo in injixo integriert; Nutzer- und Kursdaten synchronisiert und Kurszugriffe gesteuert.",
+        "**Identity & Access Management:** SAML-2.0-Integration anhand der offiziellen OASIS-Spezifikation implementiert; IP-Allowlisting und Legacy-Migration."
       ]
     }
   ],
   "projectsTitle": "Ausgewähltes Projekt",
   "projects": [
     {
-      "period": "Seit 03.2026",
-      "title": "TrackDemos · Plattform für private Musik-Demos",
-      "place": "Live-Produkt: trackdemos.com · Next.js, Expo, Supabase, AWS CDK, RevenueCat",
-      "url": "https://trackdemos.com",
+      "period": "12.2026",
+      "title": "IncidentLab · KI-gestützte Ursachenanalyse · Eigenprojekt",
+      "place": "Live-Demo: incidentlab.cekask.in · Code: github.com/VasiliCekaskin/incidentlab · AWS, RAG, MCP",
+      "url": "https://incidentlab.cekask.in",
       "points": [
-        "**Produkt & Nutzung:** Allein konzipiert, entwickelt und betrieben; über 40 registrierte Nutzer, Hunderte Wiedergaben pro Monat, regelmäßige Uploads, sechs Sprachen. Web und API auf ECS/Fargate, iOS und Android mit Expo; plattformübergreifende Abos über RevenueCat. Web live, Apps in Store-Prüfung (12/2026).",
-        "**Autorisierung:** Granulare Songrechte über PostgreSQL Row-Level Security, automatischer Rechteentzug bei Ende einer Freundschaft; SQL-Sicherheitstests und CI-geprüfte Allowlist für Service-Role-Zugriffe.",
-        "**Medien-Pipeline:** AWS Lambda und ffmpeg erzeugen AAC-Dateien und Wellenformen aus privaten S3-Originalen. Fehlerbehandlung per SQS-DLQ; CloudFront-URLs mit 15 Minuten Gültigkeit.",
-        "**KI & Kostenkontrolle:** Whisper und GPT-4o-mini für Pro-Nutzer; Transaktionssperren pro Nutzer in PostgreSQL mit Tages- und Monatskontingenten sowie maximal drei parallelen Jobs. Kritische Änderungen mit schriftlichem Plan, separatem KI-Review und eigener Freigabe."
+        "Webanwendung zur Analyse von IT-Störungen: Ein Sprachmodell wertet Kontextinformationen aus und unterstützt die Eingrenzung möglicher Fehlerursachen.",
+        "RAG-Pipeline zur gezielten Suche nach relevantem Kontextwissen und dessen Bereitstellung für die KI-Analyse.",
+        "Eigener MCP-Server als standardisierte Schnittstelle für den Zugriff auf Werkzeuge und Datenquellen. Bereitstellung der Anwendung auf AWS."
       ]
     }
   ],
-  "educationTitle": "Weitere Ausbildung",
+  "educationTitle": "Ausbildung & Schulbildung",
   "education": [
+    {
+      "period": "08.2019 – 02.2022",
+      "title": "Fachinformatiker Anwendungsentwicklung",
+      "place": "InVision AG, Düsseldorf · Berufsausbildung",
+      "points": [
+        "Forecast-Backtesting als Premiumfunktion: API-Integration von Python-Prognosemodellen, Prognose-/Ist-Vergleich und clientseitiges Caching.",
+        "Experimenteller WebSocket-Server in Crystal zur Live-Steuerung einer LED-Wand."
+      ]
+    },
     {
       "period": "08.2018 – 08.2019",
       "title": "Fachabitur",
@@ -154,21 +125,22 @@ export const cv: CvText = {
     },
     {
       "period": "08.2015 – 04.2018",
-      "title": "Ausbildung zum Industriemechaniker",
-      "place": "BKS GmbH, Velbert",
+      "title": "Industriemechaniker",
+      "place": "BKS GmbH, Velbert · Berufsausbildung",
       "points": []
     },
     {
       "period": "08.2009 – 07.2015",
       "title": "Fachoberschulreife mit Qualifikationsvermerk",
-      "place": "Käthe-Kollwitz-Realschule, Ratingen",
+      "place": "Käthe-Kollwitz-Realschule",
       "points": []
     }
   ],
   "languagesTitle": "Sprachkenntnisse",
   "languages": [
-    "Deutsch (Muttersprache)",
-    "Englisch und Russisch (fließend)"
+    "Deutsch – Muttersprache",
+    "Englisch – fließend",
+    "Russisch – fließend"
   ],
   "photoAlt": "Porträt von Vasili Cekaskin"
 };

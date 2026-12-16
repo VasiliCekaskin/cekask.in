@@ -1,12 +1,22 @@
 import type { Locale } from "@/i18n/config";
 
-/** Portfolio evidence from Vasili's CV and confirmed project descriptions.
- * Do not invent dates, outcomes, adoption figures, or release status.
+/** Home page text, built from the CV (output/resume-source/*.json) and project
+ * descriptions Vasili confirmed. Do not invent dates, outcomes, adoption
+ * figures, or release status. Experience and skills are read from the CV
+ * content (content/<locale>/cv.ts), so they cannot drift from the PDF.
  */
 
 export type Practice = { id: string; title: string; principle: string; points: string[] };
 export type Story = { id: string; tag: string; title: string; situation: string; actions: string[]; result: string; resultLabel: string; stack?: string[] };
 export type Project = { title: string; meta: string; text: string; details: string[]; url?: string };
+export type Featured = {
+  title: string;
+  meta: string;
+  summary: string;
+  highlightsTitle: string;
+  highlights: string[];
+  links: { label: string; url: string }[];
+};
 
 export type WorkText = {
   eyebrow: string;
@@ -14,24 +24,33 @@ export type WorkText = {
   lead: string;
   emailCta: string;
   cvCta: string;
-  facts: string[];
+  pdfCta: string;
+  factsLabel: string;
+  quickFacts: { label: string; value: string }[];
+  featuredTitle: string;
+  featured: Featured;
+  experienceTitle: string;
+  experienceIntro: string;
+  experienceMore: string;
+  skillsTitle: string;
   practicesTitle: string;
   practicesIntro: string;
+  practicesSummary: string;
   practices: Practice[];
   storiesTitle: string;
   storiesIntro: string;
+  storiesSummary: string;
   situationLabel: string;
   actionsLabel: string;
   stories: Story[];
-  ossQuestion: string;
-  ossAnswer: string[];
-  soloTitle: string;
-  soloIntro: string;
-  projects: Project[];
   aiTitle: string;
   aiText: string[];
   aiCta: string;
   aiUrl: string;
+  moreTitle: string;
+  moreIntro: string;
+  detailsSummary: string;
+  projects: Project[];
   aboutTitle: string;
   aboutText: string;
   contactTitle: string;
@@ -41,18 +60,74 @@ export type WorkText = {
 
 export const work: Record<Locale, WorkText> = {
   "en": {
-    "eyebrow": "Software engineer · Ratingen, Germany",
+    "eyebrow": "Software engineer · Full-stack & cloud · Düsseldorf",
     "title": "Vasili Cekaskin",
-    "lead": "At Qualitypool (Hypoport group) I take projects from requirement to production: Next.js applications, AWS backends built with CDK, and integrations with partner systems such as Europace and Ninox. Alongside my job I designed, built and run TrackDemos on my own, a web and mobile product with 40+ registered users.",
+    "lead": "I build web applications and the AWS platforms behind them, from requirement to production. In the Hypoport group I work on a partner portal used by more than 5,000 people, mortgage workflows connected to Europace, and the CDK-based cloud platform behind them. My current personal project, IncidentLab, is an AI agent on Amazon Bedrock with RAG and my own MCP server.",
     "emailCta": "Email me",
-    "cvCta": "Read my CV",
-    "facts": [
-      "Building software since 2019, including my apprenticeship",
-      "Integrations, forecast and DevOps teams at InVision; product work at Qualitypool",
-      "TypeScript · AWS · React / React Native"
+    "cvCta": "CV on this site",
+    "pdfCta": "Download CV (PDF)",
+    "factsLabel": "At a glance",
+    "quickFacts": [
+      {
+        "label": "Role",
+        "value": "Software engineer, full-stack & cloud"
+      },
+      {
+        "label": "Experience",
+        "value": "Engineer since 02.2022; building software since 2019, including my apprenticeship"
+      },
+      {
+        "label": "Currently",
+        "value": "Hypoport group (Qualitypool, later 1Blick), six-person team"
+      },
+      {
+        "label": "Core stack",
+        "value": "TypeScript, React, Next.js, Node.js, AWS (CDK), PostgreSQL, DynamoDB"
+      },
+      {
+        "label": "Location",
+        "value": "Düsseldorf · remote, hybrid or on-site nearby"
+      },
+      {
+        "label": "Languages",
+        "value": "German (native), English and Russian (fluent)"
+      }
     ],
+    "featuredTitle": "Featured project",
+    "featured": {
+      "title": "IncidentLab: an AI agent that finds the root cause of outages",
+      "meta": "Personal project · 12.2026 · Amazon Bedrock, RAG, MCP, AWS CDK",
+      "summary": "An AI agent investigates simulated production outages like an on-call engineer: it reads logs, metrics and the deploy history through my own MCP server and searches runbooks with RAG. Every answer is graded against the known cause, so models and retrieval strategies can be compared on accuracy, cost and latency.",
+      "highlightsTitle": "What you can check in the code",
+      "highlights": [
+        "Agent loop on Amazon Bedrock with hard limits and a schema-checked final diagnosis.",
+        "My own MCP server with role-based access and an audit log; runbook search with keyword, embedding and hybrid retrieval, compared head to head.",
+        "Evaluation harness with rule-based grading and a prompt-injection test suite. The published results are generated from the raw data, not written by hand.",
+        "Serverless on AWS, defined in CDK: layered cost limits up to an automatic budget kill switch, each covered by an infrastructure test.",
+        "Reproducible: fork the repository, run one setup command and one GitHub Actions workflow, and the whole system runs in your own AWS account, deployed without stored keys (OIDC)."
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://incidentlab.cekask.in"
+        },
+        {
+          "label": "Source code",
+          "url": "https://github.com/VasiliCekaskin/incidentlab"
+        },
+        {
+          "label": "Deploy your own copy",
+          "url": "https://github.com/VasiliCekaskin/incidentlab#deploy-your-own-copy"
+        }
+      ]
+    },
+    "experienceTitle": "Experience",
+    "experienceIntro": "The highlights from my CV. Every point is described in full in the CV.",
+    "experienceMore": "Full CV with education",
+    "skillsTitle": "Technical skills",
     "practicesTitle": "How I work in a team",
-    "practicesIntro": "Working practices from my teams at Qualitypool and InVision.",
+    "practicesIntro": "Working practices from my teams in the Hypoport group and at InVision.",
+    "practicesSummary": "Testing, reviews, operations and working with the business",
     "practices": [
       {
         "id": "testing",
@@ -99,14 +174,15 @@ export const work: Record<Locale, WorkText> = {
         ]
       }
     ],
-    "storiesTitle": "Team stories",
+    "storiesTitle": "Examples from my work",
     "storiesIntro": "Seven examples from project work: the problem, what I decided and did, and what changed.",
+    "storiesSummary": "Read the example",
     "situationLabel": "Situation",
     "actionsLabel": "What I did with the team",
     "stories": [
       {
         "id": "europace",
-        "tag": "Qualitypool · Mortgage",
+        "tag": "Hypoport group · Mortgage",
         "title": "Mortgage self-disclosure: no more manual transfer into Europace",
         "situation": "Customer data for mortgage applications had to be transferred into Europace by hand. On top of that, every mortgage broker had to be able to offer the application under their own brand.",
         "actions": [
@@ -127,7 +203,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "cognito-roles",
-        "tag": "Qualitypool · Authorization",
+        "tag": "Hypoport group · Authorization",
         "title": "One source of user roles for the partner portal MYQ",
         "situation": "MYQ, the partner portal with one app for finance and one for insurance, needed several user types. Cognito was already in use; a separate authorization service and permissions in the production database were also discussed.",
         "actions": [
@@ -147,7 +223,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "ninox",
-        "tag": "Qualitypool · Data safety",
+        "tag": "Hypoport group · Data safety",
         "title": "Moving business-critical documents out of Ninox without losing one",
         "situation": "Customer documents stored in the Ninox cloud database put heavy load on the instance, and a view the business relied on no longer worked. The documents are business-critical: losing one was not an option.",
         "actions": [
@@ -165,7 +241,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "migration",
-        "tag": "Qualitypool · Modernization",
+        "tag": "Hypoport group · Modernization",
         "title": "Upgrading production apps while the team keeps shipping",
         "situation": "Several production applications needed React and Next.js upgrades and a move from Chakra UI to Mantine. Feature work couldn’t stop for it.",
         "actions": [
@@ -215,7 +291,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "onboarding",
-        "tag": "Qualitypool & InVision · Team",
+        "tag": "Hypoport group & InVision · Team",
         "title": "Helping others get productive",
         "situation": "New colleagues and apprentices join a codebase with many integrations, which is hard to learn from the code alone.",
         "actions": [
@@ -227,29 +303,17 @@ export const work: Record<Locale, WorkText> = {
         "result": "In my apprenticeship I built a Crystal WebSocket server for the LED wall together with another apprentice, so the wall could be reprogrammed live like a 2D canvas. Learning side by side is how I learned, and how I like to help."
       }
     ],
-    "ossQuestion": "Experiments that shaped my work",
-    "ossAnswer": [
-      "My early experiments with generative AI included a blog-post generator and a tool for creating and testing SQL exercises for IHK exam preparation.",
-      "I experimented with generating complete websites using ChatGPT and built an Electron app to make it easier to create customer web presences for receiving enquiries online.",
-      "At my company at the time, I also proposed using AI with defined rules to identify anti-patterns in new pull requests. This was a proposal, not an adopted system."
+    "aiTitle": "How I approach AI",
+    "aiText": [
+      "I use AI extensively for implementation, research, design exploration and drafting, including this website and my CV. It allows me to explore and build more.",
+      "I define the problem, make decisions and check results. I take responsibility for what I publish. In development, that includes tests, reviews and checking access rules."
     ],
-    "soloTitle": "Selected independent work",
-    "soloIntro": "I develop this work in my own time. My professional role takes priority. The selection shows a product I run on my own, guides on using AI, and websites I set up for friends.",
+    "aiCta": "Read “How I approach AI”",
+    "aiUrl": "https://howiuseai.cekask.in/en",
+    "moreTitle": "More of my work",
+    "moreIntro": "Done in my own time; my job comes first.",
+    "detailsSummary": "Contribution and decisions",
     "projects": [
-      {
-        "title": "TrackDemos",
-        "meta": "Since 03.2026 · 40+ registered users · Web live · iOS and Android in store review",
-        "url": "https://trackdemos.com",
-        "text": "I make music myself and wanted a way to share unfinished recordings privately with friends. TrackDemos is that product. I designed, built and run it alone, with AI assistance and a review process I can vouch for.",
-        "details": [
-          "Usage: over 40 registered users, hundreds of plays per month and regular uploads from a core group of musicians.",
-          "Stack: Next.js web app and API on AWS ECS/Fargate, React Native (Expo) apps for iOS and Android, PostgreSQL (Supabase), subscriptions via RevenueCat (App Store, Google Play, web), six languages.",
-          "Authorization in the database: PostgreSQL row-level security is the access boundary. Friends get per-song capabilities (listen, comment, download, …) that end with the friendship; the admin client is limited to a CI-checked allowlist and access rules are covered by SQL tests.",
-          "Media pipeline (AWS CDK): a Lambda with ffmpeg turns private S3 originals into AAC renditions and waveforms, failures go to an SQS dead-letter queue, and playback runs via CloudFront URLs signed for 15 minutes.",
-          "AI with a limits gate: Whisper transcription and GPT-4o-mini tagging for Pro users sit behind a Postgres function with a per-user transaction lock, monthly and daily quotas and at most three parallel jobs.",
-          "Process: changes are classified into risk levels by rules; authorization, billing and migration changes need a written plan, an independent AI security review and my approval before they ship."
-        ]
-      },
       {
         "title": "DIY with AI",
         "meta": "11.2026 · Published guides · German and English",
@@ -270,32 +334,81 @@ export const work: Record<Locale, WorkText> = {
         ]
       }
     ],
-    "aiTitle": "How I approach AI",
-    "aiText": [
-      "I use AI extensively for implementation, research, design exploration and drafting, including this website and my CV. It allows me to explore and build more.",
-      "I define the problem, make decisions and check results. I take responsibility for what I publish. In development, that includes tests, reviews and checking access rules."
-    ],
-    "aiCta": "Read “How I approach AI”",
-    "aiUrl": "https://howiuseai.cekask.in/en",
     "aboutTitle": "About me",
     "aboutText": "I trained as an industrial mechanic before moving into software through an apprenticeship at InVision. I also make music. What motivates me is using technology to build something people can actually use.",
     "contactTitle": "Let’s talk",
-    "contactText": "I’m open to software engineering roles, especially with TypeScript, AWS or React Native. Tell me what your team is working on.",
-    "availability": "Open to a new role · Remote or hybrid · Düsseldorf area"
+    "contactText": "I’m open to software engineering roles, especially full-stack and cloud work with TypeScript and AWS, and AI integration. Tell me what your team is working on.",
+    "availability": "Open to a new role · Remote, hybrid or on-site in the Düsseldorf area"
   },
   "de": {
-    "eyebrow": "Softwareentwickler · Ratingen",
+    "eyebrow": "Softwareentwickler · Full-Stack & Cloud · Düsseldorf",
     "title": "Vasili Cekaskin",
-    "lead": "Bei Qualitypool (Hypoport-Gruppe) bringe ich Projekte von der Anforderung bis in den Betrieb: Next.js-Anwendungen, AWS-Backends mit CDK und Integrationen in Partnersysteme wie Europace und Ninox. Neben dem Beruf habe ich TrackDemos allein konzipiert, entwickelt und betreibe es: ein Web- und Mobile-Produkt mit über 40 registrierten Nutzern.",
+    "lead": "Ich entwickle Webanwendungen und die AWS-Plattformen dahinter, von der Anforderung bis in den Betrieb. In der Hypoport-Gruppe arbeite ich an einem Vertriebspartnerportal mit über 5.000 Nutzern, an Baufinanzierungsprozessen mit Europace-Anbindung und an der CDK-basierten Cloud-Plattform dahinter. Mein aktuelles Eigenprojekt IncidentLab ist ein KI-Agent auf Amazon Bedrock mit RAG und eigenem MCP-Server.",
     "emailCta": "E-Mail schreiben",
-    "cvCta": "Lebenslauf ansehen",
-    "facts": [
-      "Softwareentwicklung seit 2019, einschließlich Ausbildung",
-      "Integrations-, Prognose- und DevOps-Team bei InVision; Produktarbeit bei Qualitypool",
-      "TypeScript · AWS · React / React Native"
+    "cvCta": "Lebenslauf auf der Website",
+    "pdfCta": "Lebenslauf herunterladen (PDF)",
+    "factsLabel": "Auf einen Blick",
+    "quickFacts": [
+      {
+        "label": "Rolle",
+        "value": "Softwareentwickler, Full-Stack & Cloud"
+      },
+      {
+        "label": "Erfahrung",
+        "value": "Entwickler seit 02.2022; Softwareentwicklung seit 2019 einschließlich Ausbildung"
+      },
+      {
+        "label": "Aktuell",
+        "value": "Hypoport-Gruppe (Qualitypool, später 1Blick), sechsköpfiges Team"
+      },
+      {
+        "label": "Kern-Stack",
+        "value": "TypeScript, React, Next.js, Node.js, AWS (CDK), PostgreSQL, DynamoDB"
+      },
+      {
+        "label": "Standort",
+        "value": "Düsseldorf · remote, hybrid oder vor Ort in der Nähe"
+      },
+      {
+        "label": "Sprachen",
+        "value": "Deutsch (Muttersprache), Englisch und Russisch (fließend)"
+      }
     ],
+    "featuredTitle": "Ausgewähltes Projekt",
+    "featured": {
+      "title": "IncidentLab: ein KI-Agent, der die Ursache von Störungen findet",
+      "meta": "Eigenprojekt · 12.2026 · Amazon Bedrock, RAG, MCP, AWS CDK",
+      "summary": "Ein KI-Agent untersucht simulierte Produktionsstörungen wie ein Entwickler in Rufbereitschaft: Er liest Logs, Metriken und die Deploy-Historie über meinen eigenen MCP-Server und durchsucht Runbooks per RAG. Jede Antwort wird mit der bekannten Ursache abgeglichen, sodass sich Modelle und Suchstrategien nach Treffsicherheit, Kosten und Laufzeit vergleichen lassen.",
+      "highlightsTitle": "Was Sie im Code prüfen können",
+      "highlights": [
+        "Agenten-Schleife auf Amazon Bedrock mit harten Limits und einer schemageprüften Abschlussdiagnose.",
+        "Eigener MCP-Server mit rollenbasiertem Zugriff und Audit-Log; Runbook-Suche mit Stichwort-, Embedding- und hybrider Suche im direkten Vergleich.",
+        "Evaluierung mit regelbasierter Bewertung und einer Testreihe gegen Prompt Injection. Die veröffentlichten Ergebnisse werden aus den Rohdaten erzeugt, nicht von Hand geschrieben.",
+        "Serverlos auf AWS, definiert mit CDK: gestufte Kostenlimits bis zur automatischen Budget-Notbremse, jede Stufe durch einen Infrastruktur-Test abgesichert.",
+        "Reproduzierbar: Repository forken, einen Setup-Befehl und einen GitHub-Actions-Workflow ausführen, und das ganze System läuft im eigenen AWS-Konto, ausgerollt ohne gespeicherte Schlüssel (OIDC)."
+      ],
+      "links": [
+        {
+          "label": "Live-Demo",
+          "url": "https://incidentlab.cekask.in"
+        },
+        {
+          "label": "Quellcode",
+          "url": "https://github.com/VasiliCekaskin/incidentlab"
+        },
+        {
+          "label": "Eigene Kopie ausrollen",
+          "url": "https://github.com/VasiliCekaskin/incidentlab#deploy-your-own-copy"
+        }
+      ]
+    },
+    "experienceTitle": "Berufserfahrung",
+    "experienceIntro": "Die wichtigsten Punkte aus meinem Lebenslauf. Ausführlich steht jeder Punkt im Lebenslauf.",
+    "experienceMore": "Vollständiger Lebenslauf mit Ausbildung",
+    "skillsTitle": "Technische Kenntnisse",
     "practicesTitle": "So arbeite ich im Team",
-    "practicesIntro": "Arbeitsweisen aus meinen Teams bei Qualitypool und InVision.",
+    "practicesIntro": "Arbeitsweisen aus meinen Teams in der Hypoport-Gruppe und bei InVision.",
+    "practicesSummary": "Testen, Reviews, Betrieb und Zusammenarbeit mit dem Fachbereich",
     "practices": [
       {
         "id": "testing",
@@ -342,14 +455,15 @@ export const work: Record<Locale, WorkText> = {
         ]
       }
     ],
-    "storiesTitle": "Beispiele aus dem Team",
+    "storiesTitle": "Beispiele aus meiner Arbeit",
     "storiesIntro": "Sieben Beispiele aus der Projektarbeit: das Problem, was ich entschieden und getan habe und was sich dadurch geändert hat.",
+    "storiesSummary": "Beispiel ansehen",
     "situationLabel": "Ausgangslage",
     "actionsLabel": "Was ich mit dem Team gemacht habe",
     "stories": [
       {
         "id": "europace",
-        "tag": "Qualitypool · Baufinanzierung",
+        "tag": "Hypoport-Gruppe · Baufinanzierung",
         "title": "Selbstauskunft: Schluss mit der manuellen Übertragung nach Europace",
         "situation": "Kundendaten für Baufinanzierungen mussten von Hand nach Europace übertragen werden. Außerdem sollte jeder Finanzierungsmakler die Anwendung unter eigener Marke anbieten können.",
         "actions": [
@@ -370,7 +484,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "cognito-roles",
-        "tag": "Qualitypool · Berechtigungen",
+        "tag": "Hypoport-Gruppe · Berechtigungen",
         "title": "Eine Quelle für Nutzerrollen im Vertriebspartnerportal MYQ",
         "situation": "MYQ, das Vertriebspartnerportal mit je einer App für Finanzierung und Versicherung, brauchte mehrere Nutzertypen. Cognito war bereits im Einsatz; diskutiert wurden auch ein eigener Berechtigungsservice und Rechte in der Produktionsdatenbank.",
         "actions": [
@@ -390,7 +504,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "ninox",
-        "tag": "Qualitypool · Datensicherheit",
+        "tag": "Hypoport-Gruppe · Datensicherheit",
         "title": "Geschäftskritische Dokumente aus Ninox verlagern, ohne eines zu verlieren",
         "situation": "In der Ninox-Cloud-Datenbank gespeicherte Kundendokumente belasteten die Instanz stark, und eine Ansicht, auf die der Fachbereich angewiesen war, funktionierte nicht mehr. Die Dokumente sind geschäftskritisch: Keines durfte verloren gehen.",
         "actions": [
@@ -408,7 +522,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "migration",
-        "tag": "Qualitypool · Modernisierung",
+        "tag": "Hypoport-Gruppe · Modernisierung",
         "title": "Produktionsanwendungen modernisieren, während das Team weiter ausliefert",
         "situation": "Mehrere Produktionsanwendungen brauchten React- und Next.js-Upgrades und einen Wechsel von Chakra UI zu Mantine. Die Feature-Arbeit durfte dafür nicht stehen bleiben.",
         "actions": [
@@ -458,7 +572,7 @@ export const work: Record<Locale, WorkText> = {
       },
       {
         "id": "onboarding",
-        "tag": "Qualitypool & InVision · Team",
+        "tag": "Hypoport-Gruppe & InVision · Team",
         "title": "Anderen helfen, schnell produktiv zu werden",
         "situation": "Neue Kolleg:innen und Azubis kommen in eine Codebasis mit vielen Integrationen. Allein aus dem Code lernt man die schwer.",
         "actions": [
@@ -470,29 +584,17 @@ export const work: Record<Locale, WorkText> = {
         "result": "In meiner Ausbildung habe ich zusammen mit einem anderen Azubi einen WebSocket-Server in Crystal für die LED-Wand gebaut, sodass sich die Wand wie eine 2D-Fläche live umprogrammieren ließ. So habe ich gelernt – und so helfe ich gern."
       }
     ],
-    "ossQuestion": "Experimente, die meine Arbeit geprägt haben",
-    "ossAnswer": [
-      "Ich habe früh mit generativer KI experimentiert: mit einem Blogpost-Generator und einem Werkzeug zum Erstellen und Testen von SQL-Aufgaben zur IHK-Prüfungsvorbereitung.",
-      "Ich habe ausprobiert, Websites vollständig mit ChatGPT zu erstellen, und eine Electron-App gebaut, mit der sich Webpräsenzen für Kunden einfacher erstellen lassen, damit sie online Anfragen erhalten können.",
-      "In meinem damaligen Unternehmen schlug ich außerdem vor, KI mit festgelegten Regeln auf neue Pull Requests anzuwenden, um Anti-Patterns zu finden. Das war ein Vorschlag, kein eingeführtes System."
+    "aiTitle": "Wie ich mit KI arbeite",
+    "aiText": [
+      "Ich nutze KI intensiv für Implementierung, Recherche, Gestaltung und Textentwürfe, auch auf dieser Website und in meinem Lebenslauf. So kann ich mehr ausprobieren und umsetzen.",
+      "Ich lege fest, welches Problem gelöst werden soll, treffe Entscheidungen und prüfe Ergebnisse. Für das, was ich veröffentliche, trage ich die Verantwortung. In der Entwicklung gehören Tests, Reviews und die Prüfung von Zugriffsregeln dazu."
     ],
-    "soloTitle": "Ausgewählte eigenständige Arbeiten",
-    "soloIntro": "Diese Arbeiten entstehen in meiner eigenen Zeit. Meine berufliche Rolle hat Vorrang. Die Auswahl zeigt ein Produkt, das ich allein betreibe, Anleitungen zum Einsatz von KI und Websites, die ich für Freunde eingerichtet habe.",
+    "aiCta": "„Wie ich mit KI arbeite“ lesen",
+    "aiUrl": "https://howiuseai.cekask.in/de",
+    "moreTitle": "Weitere Arbeiten",
+    "moreIntro": "In meiner eigenen Zeit entstanden; mein Beruf hat Vorrang.",
+    "detailsSummary": "Beitrag und Entscheidungen",
     "projects": [
-      {
-        "title": "TrackDemos",
-        "meta": "Seit 03.2026 · über 40 registrierte Nutzer · Web live · iOS und Android in Store-Prüfung",
-        "url": "https://trackdemos.com",
-        "text": "Ich mache selbst Musik und wollte unfertige Aufnahmen privat mit Freunden teilen können. TrackDemos ist dieses Produkt. Ich habe es allein konzipiert, entwickelt und betreibe es – mit KI-Unterstützung und einem Review-Prozess, für den ich geradestehe.",
-        "details": [
-          "Nutzung: über 40 registrierte Nutzer, Hunderte Wiedergaben pro Monat und regelmäßige Uploads einer festen Gruppe von Musikern.",
-          "Technik: Next.js-Web-App und API auf AWS ECS/Fargate, React-Native-Apps (Expo) für iOS und Android, PostgreSQL (Supabase), Abos über RevenueCat (App Store, Google Play, Web), sechs Sprachen.",
-          "Autorisierung in der Datenbank: Row-Level Security in PostgreSQL ist die Zugriffsgrenze. Freunde erhalten Rechte pro Song (anhören, kommentieren, herunterladen, …), die mit der Freundschaft erlöschen; der Admin-Client ist auf eine in CI geprüfte Allowlist beschränkt, Zugriffsregeln sind mit SQL-Tests abgesichert.",
-          "Medien-Pipeline (AWS CDK): Eine Lambda mit ffmpeg erzeugt aus privaten S3-Originalen AAC-Versionen und Wellenformen, Fehler landen in einer SQS-Dead-Letter-Queue, Wiedergabe über CloudFront-URLs mit 15 Minuten Gültigkeit.",
-          "KI mit Limit-Gate: Whisper-Transkription und GPT-4o-mini-Tagging für Pro-Nutzer hinter einer Postgres-Funktion mit Transaktionssperre pro Nutzer, Monats- und Tageskontingent und höchstens drei parallelen Jobs.",
-          "Prozess: Änderungen werden regelbasiert Risikostufen zugeordnet; Änderungen an Autorisierung, Abrechnung und Migrationen brauchen einen schriftlichen Plan, ein unabhängiges KI-Security-Review und meine Freigabe."
-        ]
-      },
       {
         "title": "DIY with AI",
         "meta": "11.2026 · Veröffentlichte Anleitungen · Deutsch und Englisch",
@@ -513,17 +615,10 @@ export const work: Record<Locale, WorkText> = {
         ]
       }
     ],
-    "aiTitle": "Wie ich mit KI arbeite",
-    "aiText": [
-      "Ich nutze KI intensiv für Implementierung, Recherche, Gestaltung und Textentwürfe, auch auf dieser Website und in meinem Lebenslauf. So kann ich mehr ausprobieren und umsetzen.",
-      "Ich lege fest, welches Problem gelöst werden soll, treffe Entscheidungen und prüfe Ergebnisse. Für das, was ich veröffentliche, trage ich die Verantwortung. In der Entwicklung gehören Tests, Reviews und die Prüfung von Zugriffsregeln dazu."
-    ],
-    "aiCta": "„Wie ich mit KI arbeite“ lesen",
-    "aiUrl": "https://howiuseai.cekask.in/de",
     "aboutTitle": "Über mich",
     "aboutText": "Ich habe zunächst Industriemechaniker gelernt und bin über die Ausbildung bei InVision in die Softwareentwicklung gewechselt. Ich mache auch Musik. Mich motiviert, mit Technik etwas zu schaffen, das Menschen tatsächlich nutzen können.",
     "contactTitle": "Lass uns sprechen",
-    "contactText": "Ich bin offen für neue Rollen in der Softwareentwicklung, besonders mit TypeScript, AWS oder React Native. Erzähl mir gern, woran dein Team arbeitet.",
-    "availability": "Offen für eine neue Stelle · Remote oder hybrid · Raum Düsseldorf"
+    "contactText": "Ich bin offen für neue Rollen in der Softwareentwicklung, besonders Full-Stack- und Cloud-Arbeit mit TypeScript und AWS sowie KI-Integration. Erzählen Sie mir gern, woran Ihr Team arbeitet.",
+    "availability": "Offen für eine neue Stelle · Remote, hybrid oder vor Ort im Raum Düsseldorf"
   }
 };

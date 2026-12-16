@@ -2,17 +2,17 @@ import type { SiteText } from "../types";
 
 export const site: SiteText = {
   role: "Softwareentwickler",
-  location: "Ratingen (Raum Düsseldorf)",
-  headline: "Produktentwicklung von der Anforderung bis in den Betrieb mit TypeScript, AWS und React Native.",
+  location: "Düsseldorf",
+  headline: "Full-Stack- und Cloud-Entwicklung mit TypeScript und AWS, von der Anforderung bis in den Betrieb.",
 
   availability: {
-    headline: "Produktentwicklung von der Anforderung bis in den Betrieb mit TypeScript, AWS und React Native.",
-    detail: "Remote oder hybrid, Raum Düsseldorf",
+    headline: "Full-Stack- und Cloud-Entwicklung mit TypeScript und AWS, von der Anforderung bis in den Betrieb.",
+    detail: "Remote, hybrid oder vor Ort im Raum Düsseldorf",
   },
 
   seo: {
-    title: "Vasili Cekaskin — Softwareentwickler für Web, Mobile und AWS",
+    title: "Vasili Cekaskin — Softwareentwickler, Full-Stack & Cloud (AWS)",
     description:
-      "Vasili Cekaskin bringt Web- und Mobile-Produkte von der Anforderung bis in den Betrieb: Next.js und AWS-Backends mit CDK, Integrationen wie Europace und sein eigenes Produkt TrackDemos.",
+      "Vasili Cekaskin entwickelt Webanwendungen und AWS-Plattformen mit TypeScript, Next.js und CDK, von der Anforderung bis in den Betrieb. Erfahrung in der Hypoport-Gruppe und bei der InVision AG; KI-Projekt IncidentLab mit Amazon Bedrock, RAG und MCP.",
   },
 };

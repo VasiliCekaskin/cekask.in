@@ -36,15 +36,17 @@ export const legal: LegalConfig = {
     url: "https://www.ldi.nrw.de",
   },
 
-  // All sites are hosted on Vercel (cekask.in and diywithai checked via response
-  // headers, 19.11.2026). If vibed.cekask.in ever moves elsewhere, update the
-  // hosting section of the privacy policy.
+  // All sites except incidentlab.cekask.in are hosted on Vercel (cekask.in and
+  // diywithai checked via response headers, 19.11.2026). incidentlab.cekask.in
+  // (IncidentLab, code/incidentlab) runs on AWS: section 2a of the privacy
+  // policy. If a site moves, update the hosting sections.
   sites: [
     { domain: "cekask.in", name: "Vasili Cekaskin, CV", url: "https://cekask.in" },
     { domain: "vibed.cekask.in", name: "vibed. (games and experiments)", url: "https://vibed.cekask.in" },
     { domain: "diywithai.cekask.in", name: "DIY with AI", url: "https://diywithai.cekask.in" },
     { domain: "howiuseai.cekask.in", name: "How I approach AI", url: "https://howiuseai.cekask.in" },
+    { domain: "incidentlab.cekask.in", name: "IncidentLab (AI root-cause analysis)", url: "https://incidentlab.cekask.in" },
   ],
 
-  lastUpdated: "05.12.2026",
+  lastUpdated: "16.12.2026",
 };

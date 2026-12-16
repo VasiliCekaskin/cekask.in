@@ -8,7 +8,7 @@ export const ui: UiText = {
 
   footer: {
     note: "Keine Cookies, kein Tracking.",
-    colophon: "Ratingen · Stand: Dezember 2026",
+    colophon: "Düsseldorf · Stand: Dezember 2026",
     legalLabel: "Rechtliches",
     impressum: "Impressum",
     datenschutz: "Datenschutz",

@@ -23,7 +23,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </span>
         </Link>
         <nav className={styles.nav} aria-label={locale === "de" ? "Hauptnavigation" : "Main navigation"}>
-          <Link href={`/${locale}#projects`}>{locale === "de" ? "Projekte" : "Projects"}</Link>
+          <Link href={`/${locale}#project`}>{locale === "de" ? "Projekt" : "Project"}</Link>
+          <Link href={`/${locale}#experience`}>{locale === "de" ? "Erfahrung" : "Experience"}</Link>
           <Link href={`/${locale}#approach`}>{locale === "de" ? "Arbeitsweise" : "How I work"}</Link>
           <Link href={`/${locale}/cv`}>{locale === "de" ? "Lebenslauf" : "CV"}</Link>
         </nav>

@@ -118,9 +118,10 @@ export function DatenschutzText() {
       <SiteList />
       <p>
         None of these websites sets cookies, and all of them work without tracking, analytics tools,
-        contact forms or advertising. I do not collect any personal data through these websites myself. The
-        following explains which data is processed technically by the hosting provider, what is
-        stored in your browser, and why.
+        contact forms or advertising. I do not collect any personal data through these websites myself,
+        with one exception: the live demo at incidentlab.cekask.in (section 2a). The following explains
+        which data is processed technically by the hosting providers, what is stored in your browser,
+        and why.
       </p>
 
       <h2>1. Controller</h2>
@@ -136,7 +137,8 @@ export function DatenschutzText() {
 
       <h2>2. Hosting and server log files</h2>
       <p>
-        All of these websites are hosted by <Value value={hosting.provider} missing="Hosting provider" />
+        All of these websites except incidentlab.cekask.in (see section 2a) are hosted by{" "}
+        <Value value={hosting.provider} missing="Hosting provider" />
         {hosting.address && <> ({hosting.address})</>}. When you open a page, the hosting provider
         processes technically necessary data, in particular:
       </p>
@@ -168,6 +170,43 @@ export function DatenschutzText() {
             .
           </>
         )}
+      </p>
+
+      <h2>2a. incidentlab.cekask.in: hosting on AWS and the live demo</h2>
+      <p>
+        incidentlab.cekask.in (IncidentLab) is hosted by Amazon Web Services EMEA SARL (38 Avenue John F.
+        Kennedy, L-1855 Luxembourg) in the Frankfurt region and delivered through the Amazon
+        CloudFront network. When you open the page, AWS processes the same technically necessary
+        data as listed in section 2 in order to deliver it. I have not enabled CloudFront access logs.
+      </p>
+      <p>
+        <strong>Live demo.</strong> When you start an investigation, the settings you chose and any
+        text you enter in the optional &ldquo;prompt injection&rdquo; field are processed by AWS
+        Lambda and sent to Amazon Bedrock, where AWS runs AI models from Anthropic, Amazon, Mistral AI
+        and Moonshot AI. Most models run within the EU. Two models (Amazon Ergo and Kimi K3.1 from
+        Moonshot AI) are offered by AWS only through global cross-region inference: if you choose
+        one of them, AWS may process the request in a region outside the EU; the demo marks these
+        models when you select them. According to AWS, Amazon Bedrock does not store these inputs
+        and does not use them to train models. Please do not enter any personal data in the text field.
+      </p>
+      <p>
+        <strong>Protection against misuse.</strong> To limit the number of runs per visitor, a salted
+        one-way hash of your IP address is stored with a counter in Amazon DynamoDB. The entry
+        expires after two hours and is then deleted automatically (by AWS usually within a few days). The IP address itself is not stored. For operation and
+        security, each run is logged in Amazon CloudWatch without your IP address (scenario, model,
+        token counts, estimated cost, duration and the tool calls of the AI agent) and deleted after
+        30 days.
+      </p>
+      <p>
+        The legal basis is Art. 6(1)(f) GDPR. My legitimate interest lies in offering the demo
+        securely and protecting it against misuse and unexpected costs. AWS is a US company, so a
+        transfer of personal data to the USA cannot be ruled out. It is based on the EU-US Data
+        Privacy Framework and, additionally, on the EU Standard Contractual Clauses. More
+        information:{" "}
+        <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener noreferrer">
+          AWS Privacy Notice
+        </a>
+        .
       </p>
 
       <h2>3. Storage in your browser (cookie settings)</h2>

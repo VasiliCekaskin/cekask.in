@@ -49,20 +49,161 @@
   margin-top: 1.75rem;
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+.quickFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem 1.5rem;
   margin-top: 2rem;
-  padding: 1rem 0 0 !important;
+  padding-top: 1.25rem;
   border-top: var(--border);
-  list-style: none;
+}
+
+.quickFacts dt {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.quickFacts dd {
+  margin: 0.2rem 0 0;
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
 
-.facts li + li {
+.socialLine {
+  margin-top: 1.25rem;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+/* Featured project: the one block that is allowed to stand out. */
+.featured {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.featured .meta {
+  margin-top: 0.25rem;
+}
+
+.featuredSummary {
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+}
+
+.featured h4 {
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.featured ul {
+  margin-top: 0.5rem;
+}
+
+.featured li {
+  color: var(--ink-2);
+}
+
+.jobs {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.jobs > li + li {
   margin-top: 0;
+}
+
+.jobHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.period {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jobs ul {
+  margin-top: 0.75rem;
+}
+
+.jobs ul li {
+  color: var(--ink-2);
+}
+
+.subhead {
+  margin-top: 2.25rem;
+}
+
+.education {
+  margin-top: 0.75rem;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.education li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  padding-block: 0.4rem;
+  border-bottom: var(--border);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.education li + li {
+  margin-top: 0;
+}
+
+.more {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.skillGroup {
+  margin-top: 1.25rem;
+}
+
+.skillGroup h3 {
+  font-size: var(--text-base, 1rem);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.tags li + li {
+  margin-top: 0;
+}
+
+.tags li {
+  padding: 0.2rem 0.6rem;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
 }
 
 .section {
@@ -181,7 +322,8 @@
     width: 6rem;
   }
 
-  .story {
+  .story,
+  .featured {
     padding: 1.1rem;
   }
 }

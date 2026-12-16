@@ -1,19 +1,12 @@
 import Image from "next/image";
 import { AvailabilityFlag } from "@/components/AvailabilityFlag";
 import { mailHref } from "@/components/mailto";
+import { rich } from "@/components/rich";
 import { getContent, profile } from "@/content";
 import type { CvEntry } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import styles from "./Cv.module.css";
 
-/** Renders `**lead-in:**` markup from the CV content as bold text. */
-function rich(text: string) {
-  return text
-    .split(/(\*\*[^*]+\*\*)/)
-    .map((part, i) =>
-      part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
-    );
-}
 
 /** The CV page: the same content as the downloadable PDF CV, in the same order. */
 export function Cv({ locale }: { locale: Locale }) {
