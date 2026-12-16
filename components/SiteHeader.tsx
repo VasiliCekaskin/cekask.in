@@ -2,43 +2,28 @@ import Link from "next/link";
 import { getContent, profile } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SiteNavigation } from "./SiteNavigation";
 import { ThemeToggle } from "./ThemeToggle";
-import { mailHref } from "./mailto";
 import styles from "./SiteHeader.module.css";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
-  const { ui, site, cv } = getContent(locale);
-  const mail = mailHref(cv.mailSubject);
-
+  const { ui } = getContent(locale);
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <Link href={`/${locale}`} className={styles.brand}>
-          <span className={styles.logo} aria-hidden="true">
-            VC
-          </span>
-          <span className={styles.name}>
-            {profile.name}
-            <span className={styles.role}>{site.role}</span>
-          </span>
+          <svg width="44" height="30" viewBox="0 0 52 34" fill="currentColor" aria-hidden="true">
+            <path d="M0 2h7.8l8.8 21.3L25.4 2h7.4L19.6 32H13Z" />
+            <path d="M51.6 7.3 47 12a9.3 9.3 0 1 0 0 10.1l4.6 4.5a15.9 15.9 0 0 1-27-1.6l9.9-23a16.2 16.2 0 0 1 17.1 5.3Z" />
+          </svg>
+          <span>{profile.name}</span>
         </Link>
-        <nav className={styles.nav} aria-label={locale === "de" ? "Hauptnavigation" : "Main navigation"}>
-          <Link href={`/${locale}#project`}>{locale === "de" ? "Projekt" : "Project"}</Link>
-          <Link href={`/${locale}#experience`}>{locale === "de" ? "Erfahrung" : "Experience"}</Link>
-          <Link href={`/${locale}#approach`}>{locale === "de" ? "Arbeitsweise" : "How I work"}</Link>
-          <Link href={`/${locale}/cv`}>{locale === "de" ? "Lebenslauf" : "CV"}</Link>
-        </nav>
         <div className={styles.tools}>
-          <ThemeToggle locale={locale} />
-          {mail && (
-            <a className={styles.mail} href={mail} title={profile.email ?? undefined}>
-              <span className={styles.long}>{ui.mailNav.label}</span>
-              <span className={styles.short}>{ui.mailNav.short}</span>
-            </a>
-          )}
-          <span className={styles.divider} aria-hidden="true" />
           <LanguageSwitcher locale={locale} label={ui.languageSwitcher} />
+          <span className={styles.divider} aria-hidden="true" />
+          <ThemeToggle locale={locale} />
         </div>
+        <SiteNavigation locale={locale} />
       </div>
     </header>
   );

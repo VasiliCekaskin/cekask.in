@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { AvailabilityFlag } from "@/components/AvailabilityFlag";
 import { mailHref } from "@/components/mailto";
+import { DownloadIcon, MailIcon } from "@/components/icons";
 import { rich } from "@/components/rich";
 import { getContent, profile } from "@/content";
 import type { CvEntry } from "@/content/types";
@@ -53,9 +54,8 @@ export function Cv({ locale }: { locale: Locale }) {
               alt={cv.photoAlt}
               width={profile.portrait.width}
               height={profile.portrait.height}
-              // Large source: the photo is zoomed in on the face.
-              sizes="36rem"
-              priority
+              sizes="250px"
+              loading="eager"
             />
           </div>
           <div className={styles.headText}>
@@ -70,14 +70,14 @@ export function Cv({ locale }: { locale: Locale }) {
         <div className={styles.headBar}>
           <AvailabilityFlag show={profile.openToWork} text={site.availability} />
           <div className={styles.actions}>
+            <a href={cv.pdf.href} download className="button" aria-label={cv.pdf.label}>
+              <DownloadIcon /> {locale === "de" ? "Lebenslauf (PDF)" : "Download CV"}
+            </a>
             {mailto && (
-              <a href={mailto} className="button">
-                {cv.mailButton}
+              <a href={mailto} className="button button-secondary">
+                <MailIcon /> {ui.mailNav.short}
               </a>
             )}
-            <a href={cv.pdf.href} download className="button button-secondary">
-              {cv.pdf.label}
-            </a>
           </div>
         </div>
       </header>

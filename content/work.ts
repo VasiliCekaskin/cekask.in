@@ -13,33 +13,28 @@ export type Featured = {
   title: string;
   meta: string;
   summary: string;
+  stack: string[];
   highlightsTitle: string;
   highlights: string[];
   links: { label: string; url: string }[];
 };
 
 export type WorkText = {
-  eyebrow: string;
-  title: string;
+  focus: string;
   lead: string;
-  emailCta: string;
   cvCta: string;
   pdfCta: string;
-  factsLabel: string;
-  quickFacts: { label: string; value: string }[];
   featuredTitle: string;
   featured: Featured;
   experienceTitle: string;
   experienceIntro: string;
-  experienceMore: string;
+  jobDetails: string;
   skillsTitle: string;
   practicesTitle: string;
   practicesIntro: string;
-  practicesSummary: string;
   practices: Practice[];
   storiesTitle: string;
   storiesIntro: string;
-  storiesSummary: string;
   situationLabel: string;
   actionsLabel: string;
   stories: Story[];
@@ -55,50 +50,20 @@ export type WorkText = {
   aboutText: string;
   contactTitle: string;
   contactText: string;
-  availability: string;
 };
 
 export const work: Record<Locale, WorkText> = {
   "en": {
-    "eyebrow": "Software engineer · Full-stack & cloud · Düsseldorf",
-    "title": "Vasili Cekaskin",
-    "lead": "I build web applications and the AWS platforms behind them, from requirement to production. In the Hypoport group I work on a partner portal used by more than 5,000 people, mortgage workflows connected to Europace, and the CDK-based cloud platform behind them. My current personal project, IncidentLab, is an AI agent on Amazon Bedrock with RAG and my own MCP server.",
-    "emailCta": "Email me",
-    "cvCta": "CV on this site",
-    "pdfCta": "Download CV (PDF)",
-    "factsLabel": "At a glance",
-    "quickFacts": [
-      {
-        "label": "Role",
-        "value": "Software engineer, full-stack & cloud"
-      },
-      {
-        "label": "Experience",
-        "value": "Engineer since 02.2022; building software since 2019, including my apprenticeship"
-      },
-      {
-        "label": "Currently",
-        "value": "Hypoport group (Qualitypool, later 1Blick), six-person team"
-      },
-      {
-        "label": "Core stack",
-        "value": "TypeScript, React, Next.js, Node.js, AWS (CDK), PostgreSQL, DynamoDB"
-      },
-      {
-        "label": "Location",
-        "value": "Düsseldorf · remote, hybrid or on-site nearby"
-      },
-      {
-        "label": "Languages",
-        "value": "German (native), English and Russian (fluent)"
-      }
-    ],
+    "focus": "Full-Stack & Cloud",
+    "lead": "I build web applications and cloud infrastructure with TypeScript, React and AWS. At Hypoport, I work on a partner portal used by over 5,000 people.",
+    "cvCta": "View full CV",
+    "pdfCta": "Download CV",
     "featuredTitle": "Featured project",
     "featured": {
-      "title": "IncidentLab: an AI agent that finds the root cause of outages",
-      "meta": "Personal project · 12.2026 · Amazon Bedrock, RAG, MCP, AWS CDK",
-      "summary": "An AI agent investigates simulated production outages like an on-call engineer: it reads logs, metrics and the deploy history through my own MCP server and searches runbooks with RAG. Every answer is graded against the known cause, so models and retrieval strategies can be compared on accuracy, cost and latency.",
-      "highlightsTitle": "What you can check in the code",
+      "title": "IncidentLab",
+      "meta": "Personal project · Dec 2026",
+      "summary": "I built an AI agent that investigates simulated outages using logs, metrics, deployment history and runbooks. Each incident has a known cause, so I can compare models on accuracy, cost and latency.",
+      "highlightsTitle": "Engineering details",
       "highlights": [
         "Agent loop on Amazon Bedrock with hard limits and a schema-checked final diagnosis.",
         "My own MCP server with role-based access and an audit log; runbook search with keyword, embedding and hybrid retrieval, compared head to head.",
@@ -119,15 +84,20 @@ export const work: Record<Locale, WorkText> = {
           "label": "Deploy your own copy",
           "url": "https://github.com/VasiliCekaskin/incidentlab#deploy-your-own-copy"
         }
+      ],
+      "stack": [
+        "Amazon Bedrock",
+        "RAG",
+        "MCP",
+        "AWS CDK"
       ]
     },
     "experienceTitle": "Experience",
-    "experienceIntro": "The highlights from my CV. Every point is described in full in the CV.",
-    "experienceMore": "Full CV with education",
+    "experienceIntro": "I started building software as an apprentice at InVision in 2019 and became a software engineer in February 2022.",
+    "jobDetails": "Responsibilities and results",
     "skillsTitle": "Technical skills",
-    "practicesTitle": "How I work in a team",
+    "practicesTitle": "How I work",
     "practicesIntro": "Working practices from my teams in the Hypoport group and at InVision.",
-    "practicesSummary": "Testing, reviews, operations and working with the business",
     "practices": [
       {
         "id": "testing",
@@ -174,9 +144,8 @@ export const work: Record<Locale, WorkText> = {
         ]
       }
     ],
-    "storiesTitle": "Examples from my work",
-    "storiesIntro": "Seven examples from project work: the problem, what I decided and did, and what changed.",
-    "storiesSummary": "Read the example",
+    "storiesTitle": "Case studies",
+    "storiesIntro": "Seven decisions from my work at Hypoport and InVision, and what changed as a result.",
     "situationLabel": "Situation",
     "actionsLabel": "What I did with the team",
     "stories": [
@@ -310,8 +279,8 @@ export const work: Record<Locale, WorkText> = {
     ],
     "aiCta": "Read “How I approach AI”",
     "aiUrl": "https://howiuseai.cekask.in/en",
-    "moreTitle": "More of my work",
-    "moreIntro": "Done in my own time; my job comes first.",
+    "moreTitle": "Other projects",
+    "moreIntro": "Other projects I’ve worked on in my own time.",
     "detailsSummary": "Contribution and decisions",
     "projects": [
       {
@@ -337,49 +306,19 @@ export const work: Record<Locale, WorkText> = {
     "aboutTitle": "About me",
     "aboutText": "I trained as an industrial mechanic before moving into software through an apprenticeship at InVision. I also make music. What motivates me is using technology to build something people can actually use.",
     "contactTitle": "Let’s talk",
-    "contactText": "I’m open to software engineering roles, especially full-stack and cloud work with TypeScript and AWS, and AI integration. Tell me what your team is working on.",
-    "availability": "Open to a new role · Remote, hybrid or on-site in the Düsseldorf area"
+    "contactText": "I’m open to software engineering roles, especially full-stack and cloud work with TypeScript and AWS, and AI integration. Tell me what your team is working on."
   },
   "de": {
-    "eyebrow": "Softwareentwickler · Full-Stack & Cloud · Düsseldorf",
-    "title": "Vasili Cekaskin",
-    "lead": "Ich entwickle Webanwendungen und die AWS-Plattformen dahinter, von der Anforderung bis in den Betrieb. In der Hypoport-Gruppe arbeite ich an einem Vertriebspartnerportal mit über 5.000 Nutzern, an Baufinanzierungsprozessen mit Europace-Anbindung und an der CDK-basierten Cloud-Plattform dahinter. Mein aktuelles Eigenprojekt IncidentLab ist ein KI-Agent auf Amazon Bedrock mit RAG und eigenem MCP-Server.",
-    "emailCta": "E-Mail schreiben",
-    "cvCta": "Lebenslauf auf der Website",
-    "pdfCta": "Lebenslauf herunterladen (PDF)",
-    "factsLabel": "Auf einen Blick",
-    "quickFacts": [
-      {
-        "label": "Rolle",
-        "value": "Softwareentwickler, Full-Stack & Cloud"
-      },
-      {
-        "label": "Erfahrung",
-        "value": "Entwickler seit 02.2022; Softwareentwicklung seit 2019 einschließlich Ausbildung"
-      },
-      {
-        "label": "Aktuell",
-        "value": "Hypoport-Gruppe (Qualitypool, später 1Blick), sechsköpfiges Team"
-      },
-      {
-        "label": "Kern-Stack",
-        "value": "TypeScript, React, Next.js, Node.js, AWS (CDK), PostgreSQL, DynamoDB"
-      },
-      {
-        "label": "Standort",
-        "value": "Düsseldorf · remote, hybrid oder vor Ort in der Nähe"
-      },
-      {
-        "label": "Sprachen",
-        "value": "Deutsch (Muttersprache), Englisch und Russisch (fließend)"
-      }
-    ],
+    "focus": "Full-Stack & Cloud",
+    "lead": "Ich entwickle Webanwendungen mit TypeScript, React und AWS. Bei der Hypoport-Gruppe arbeite ich am Vertriebspartnerportal MYQ für über 5.000 Nutzer.",
+    "cvCta": "Zum vollständigen Lebenslauf",
+    "pdfCta": "Lebenslauf (PDF)",
     "featuredTitle": "Ausgewähltes Projekt",
     "featured": {
-      "title": "IncidentLab: ein KI-Agent, der die Ursache von Störungen findet",
-      "meta": "Eigenprojekt · 12.2026 · Amazon Bedrock, RAG, MCP, AWS CDK",
-      "summary": "Ein KI-Agent untersucht simulierte Produktionsstörungen wie ein Entwickler in Rufbereitschaft: Er liest Logs, Metriken und die Deploy-Historie über meinen eigenen MCP-Server und durchsucht Runbooks per RAG. Jede Antwort wird mit der bekannten Ursache abgeglichen, sodass sich Modelle und Suchstrategien nach Treffsicherheit, Kosten und Laufzeit vergleichen lassen.",
-      "highlightsTitle": "Was Sie im Code prüfen können",
+      "title": "IncidentLab",
+      "meta": "Eigenprojekt · 12.2026",
+      "summary": "Mein KI-Agent untersucht simulierte Produktionsstörungen. Er prüft Logs, Metriken und Deployments und durchsucht Betriebshandbücher. Da die Ursache bekannt ist, kann ich Modelle nach Genauigkeit, Kosten und Laufzeit vergleichen.",
+      "highlightsTitle": "Technische Details",
       "highlights": [
         "Agenten-Schleife auf Amazon Bedrock mit harten Limits und einer schemageprüften Abschlussdiagnose.",
         "Eigener MCP-Server mit rollenbasiertem Zugriff und Audit-Log; Runbook-Suche mit Stichwort-, Embedding- und hybrider Suche im direkten Vergleich.",
@@ -400,15 +339,20 @@ export const work: Record<Locale, WorkText> = {
           "label": "Eigene Kopie ausrollen",
           "url": "https://github.com/VasiliCekaskin/incidentlab#deploy-your-own-copy"
         }
+      ],
+      "stack": [
+        "Amazon Bedrock",
+        "RAG",
+        "MCP",
+        "AWS CDK"
       ]
     },
     "experienceTitle": "Berufserfahrung",
-    "experienceIntro": "Die wichtigsten Punkte aus meinem Lebenslauf. Ausführlich steht jeder Punkt im Lebenslauf.",
-    "experienceMore": "Vollständiger Lebenslauf mit Ausbildung",
+    "experienceIntro": "Seit 2019 entwickle ich Software, zunächst in der Ausbildung bei InVision und seit Februar 2022 als Softwareentwickler.",
+    "jobDetails": "Aufgaben und Ergebnisse",
     "skillsTitle": "Technische Kenntnisse",
-    "practicesTitle": "So arbeite ich im Team",
+    "practicesTitle": "So arbeite ich",
     "practicesIntro": "Arbeitsweisen aus meinen Teams in der Hypoport-Gruppe und bei InVision.",
-    "practicesSummary": "Testen, Reviews, Betrieb und Zusammenarbeit mit dem Fachbereich",
     "practices": [
       {
         "id": "testing",
@@ -455,9 +399,8 @@ export const work: Record<Locale, WorkText> = {
         ]
       }
     ],
-    "storiesTitle": "Beispiele aus meiner Arbeit",
-    "storiesIntro": "Sieben Beispiele aus der Projektarbeit: das Problem, was ich entschieden und getan habe und was sich dadurch geändert hat.",
-    "storiesSummary": "Beispiel ansehen",
+    "storiesTitle": "Aus der Praxis",
+    "storiesIntro": "Sieben Entscheidungen aus meiner Arbeit bei Hypoport und InVision und was sie verändert haben.",
     "situationLabel": "Ausgangslage",
     "actionsLabel": "Was ich mit dem Team gemacht habe",
     "stories": [
@@ -591,8 +534,8 @@ export const work: Record<Locale, WorkText> = {
     ],
     "aiCta": "„Wie ich mit KI arbeite“ lesen",
     "aiUrl": "https://howiuseai.cekask.in/de",
-    "moreTitle": "Weitere Arbeiten",
-    "moreIntro": "In meiner eigenen Zeit entstanden; mein Beruf hat Vorrang.",
+    "moreTitle": "Weitere Projekte",
+    "moreIntro": "Weitere Projekte, an denen ich in meiner Freizeit arbeite.",
     "detailsSummary": "Beitrag und Entscheidungen",
     "projects": [
       {
@@ -618,7 +561,6 @@ export const work: Record<Locale, WorkText> = {
     "aboutTitle": "Über mich",
     "aboutText": "Ich habe zunächst Industriemechaniker gelernt und bin über die Ausbildung bei InVision in die Softwareentwicklung gewechselt. Ich mache auch Musik. Mich motiviert, mit Technik etwas zu schaffen, das Menschen tatsächlich nutzen können.",
     "contactTitle": "Lass uns sprechen",
-    "contactText": "Ich bin offen für neue Rollen in der Softwareentwicklung, besonders Full-Stack- und Cloud-Arbeit mit TypeScript und AWS sowie KI-Integration. Erzählen Sie mir gern, woran Ihr Team arbeitet.",
-    "availability": "Offen für eine neue Stelle · Remote, hybrid oder vor Ort im Raum Düsseldorf"
+    "contactText": "Ich bin offen für neue Rollen in der Softwareentwicklung, besonders Full-Stack- und Cloud-Arbeit mit TypeScript und AWS sowie KI-Integration. Erzählen Sie mir gern, woran Ihr Team arbeitet."
   }
 };

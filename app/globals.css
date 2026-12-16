@@ -1,49 +1,30 @@
-/* ------------------------------------------------------------------
-   Tokens
-   Field paper, graphite, and quiet mineral blue.
-   ------------------------------------------------------------------ */
+/* Warm paper, ink and a single deep teal for links and actions. */
 :root {
-  --bg: #f2f3f1;
-  --bg-pattern: none;
-  --bg-size: 22px 22px;
-  --surface: #fafbf9;
-  --surface-sunk: #e8ebe8;
-  --ink: #20292c;
-  --ink-2: #4f5c60;
-  --ink-3: #737f82;
-  --line: #d9dfdd;
-  --line-strong: #b6c0be;
-  --accent: #48636b;
-  --accent-ink: #f8faf9;
-  --button: #3c5861;
-  --button-hover: #314951;
-  --hero: #e4e9e7;
-  --hero-ink: #20292c;
-  --hero-muted: #526166;
-  --signal: #5b7780;
-  --pop: #d5c6a5;
-  --pop-ink: #282a28;
-  --muted-bg: #e9edeb;
-  --case-soft: #e9edeb;
-
-  --green: #64828a;
-  --green-ink: #36545b;
-  --green-soft: #e5edec;
-  --green-line: #c6d6d4;
-
+  --bg: #fbfbf9;
+  --surface: #fff;
+  --surface-sunk: #f0f3f1;
+  --ink: #172321;
+  --ink-2: #43504e;
+  --ink-3: #63706e;
+  --line: #dce2df;
+  --line-strong: #c1cbc7;
+  --accent: #176358;
+  --accent-ink: #fff;
+  --button: #174f47;
+  --button-hover: #103f38;
+  --green: #23865a;
+  --green-ink: #1c6847;
+  --portrait: #dfe5e2;
   --border: 1px solid var(--line);
-  --shadow: none;
-  --shadow-sm: none;
-  --radius: 8px;
-  --radius-pill: 999px;
+  --radius: 0.5rem;
 
   --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --font-body: var(--font-sans);
   --font-heading: var(--font-serif);
-  --heading-weight: 400;
-  --heading-tracking: -0.01em;
+  --heading-weight: 500;
+  --heading-tracking: -0.035em;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -55,40 +36,30 @@
 
   --space-section: clamp(4rem, 3rem + 4vw, 6rem);
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --max-width: 72rem;
-  --header-height: 4rem;
+  --max-width: 69rem;
+  --header-height: 4.875rem;
 
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #171d20;
-  --surface: #20272a;
-  --surface-sunk: #293235;
-  --ink: #e4e9e7;
-  --ink-2: #bbc5c5;
-  --ink-3: #929fa1;
-  --line: #394548;
-  --line-strong: #566467;
-  --accent: #a4bbc0;
-  --accent-ink: #1c2427;
-  --button: #9bb2b7;
-  --button-hover: #b5c7ca;
-  --hero: #242d30;
-  --hero-ink: #e4e9e7;
-  --hero-muted: #b9c5c6;
-  --signal: #9bb2b7;
-  --pop: #c9b991;
-  --pop-ink: #242526;
-  --muted-bg: #1d2528;
-  --case-soft: #252e31;
-  --green: #9bb2b7;
-  --green-ink: #c0d0d1;
-  --green-soft: #273336;
-  --green-line: #425558;
+  --bg: #121b1b;
+  --surface: #1c2928;
+  --surface-sunk: #192524;
+  --ink: #f5f6f1;
+  --ink-2: #c0cdca;
+  --ink-3: #a4b4b1;
+  --line: #314140;
+  --line-strong: #526461;
+  --accent: #8bd2bf;
+  --accent-ink: #0e2420;
+  --button: #9cdecd;
+  --button-hover: #b1edde;
+  --green: #6fd19e;
+  --green-ink: #8ce2b2;
+  --portrait: #bdcbc6;
   color-scheme: dark;
 }
 
@@ -108,14 +79,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 body {
   margin: 0;
   overflow-x: clip;
   background-color: var(--bg);
-  background-image: var(--bg-pattern);
-  background-size: var(--bg-size);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -150,6 +120,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
+  overflow-wrap: anywhere;
   font-weight: var(--heading-weight);
   line-height: 1.1;
   letter-spacing: var(--heading-tracking);
@@ -218,6 +189,20 @@ svg {
     font-size: 12px;
   }
 
+  :root,
+  :root[data-theme="dark"] {
+    --bg: white;
+    --ink: black;
+    --ink-2: #282828;
+    --ink-3: #464646;
+    --accent: #174f47;
+    --surface: white;
+    --surface-sunk: white;
+    --line: #ddd;
+    --line-strong: #aaa;
+    color-scheme: light;
+  }
+
   body {
     background: #fff;
     color: #000;
@@ -261,27 +246,32 @@ svg {
   color: var(--ink-3);
 }
 
+@media (max-width: 50rem) {
+  :root {
+    --header-height: 4.125rem;
+    --gutter: clamp(1.25rem, 5vw, 2rem);
+  }
+}
+
 /* The primary action. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.9rem;
-  padding: 0.7rem 1.4rem;
-  border: 0;
-  border-radius: 2px;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   background: var(--button);
   color: var(--accent-ink);
   font: inherit;
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    transform 160ms var(--bounce),
-    box-shadow 160ms var(--ease),
-    background-color 200ms var(--ease);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
 .button:hover {
@@ -294,13 +284,13 @@ a:focus-visible {
 }
 
 .button-secondary {
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line-strong);
 }
 
 .button-secondary:hover {
-  background: var(--surface);
+  background: var(--surface-sunk);
   border-color: var(--ink-3);
 }
 

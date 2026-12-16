@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import styles from "./LanguageSwitcher.module.css";
 
 /**
  * Links to the current page in every language. A client component only
- * because it needs the current path.
+ * because it needs the current path. A document navigation reapplies the
+ * saved theme before paint when switching locale layouts.
  */
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname() ?? `/${locale}`;
@@ -18,7 +18,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
       <ul role="list" className={styles.list}>
         {locales.map((target) => (
           <li key={target}>
-            <Link
+            <a
               href={`/${target}${rest ? `/${rest}` : ""}`}
               hrefLang={target}
               lang={target}
@@ -27,7 +27,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
             >
               <span aria-hidden="true">{target.toUpperCase()}</span>
               <span className="visually-hidden">{localeNames[target]}</span>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

@@ -1,10 +1,12 @@
 .page {
+  overflow-wrap: anywhere;
   max-width: calc(46rem + 2 * var(--gutter));
   padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--space-section);
 }
 
 .title {
-  font-size: var(--text-3xl);
+  font-size: clamp(2.2rem, 6.8vw, 4.2rem);
+  hyphens: auto;
 }
 
 .draft {

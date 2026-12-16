@@ -1,55 +1,27 @@
-/* A status sticker: lit lamp, status, detail. */
 .flag {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 0.1rem 0.6rem;
-  padding: 0.4rem 0.95rem;
-  border: var(--border);
-  border-radius: 2px;
-  background: var(--green-soft);
-  box-shadow: var(--shadow-sm);
-  font-size: var(--text-sm);
-  line-height: 1.45;
+  gap: 0.18rem 0.7rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
-
 .lamp {
-  width: 0.65rem;
-  height: 0.65rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.25rem;
   border-radius: 50%;
   background: var(--green);
-  animation: blink 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 12%, transparent);
 }
-
-@keyframes blink {
-  50% {
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 35%, transparent);
-  }
-}
-
 .status {
-  font-weight: 800;
+  font-weight: 550;
   color: var(--green-ink);
 }
-
 .detail {
-  font-weight: 500;
+  grid-column: 2;
   color: var(--ink-2);
 }
-
-.detail::before {
-  content: "·";
-  margin-right: 0.6rem;
-  font-weight: 900;
-}
-
-@media (max-width: 30rem) {
-  .detail {
-    flex-basis: 100%;
-    padding-left: 1.25rem;
-  }
-
-  .detail::before {
-    display: none;
-  }
+@media print {
+  .flag { display: none; }
 }

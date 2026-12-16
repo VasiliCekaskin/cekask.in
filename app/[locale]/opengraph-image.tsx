@@ -2,32 +2,11 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getContent, profile } from "@/content";
+import { work } from "@/content/work";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getLocale, type LocaleParams } from "@/i18n/params";
 
-/*
- * The link preview card for social networks and messengers: a miniature of
- * the CV's head (header, availability flag, headline, button, portrait in
- * its corner-mark frame, facts). Rendered once per locale at build time.
- */
-
 const size = { width: 1200, height: 630 };
-
-/* The site's tokens from app/globals.css. */
-const c = {
-  bg: "#ffffff",
-  surfaceSunk: "#f4f5f2",
-  ink: "#1b1e19",
-  ink2: "#474d44",
-  ink3: "#626a5e",
-  line: "#e6e8e2",
-  lineStrong: "#cdd1c8",
-  accent: "#4e6e58",
-  button: "#33473a",
-  accentInk: "#f6f4ef",
-  green: "#3d8b5a",
-  greenInk: "#24563a",
-};
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -46,182 +25,73 @@ export function generateImageMetadata({ params }: { params: { locale: string } }
   ];
 }
 
-/** Corner marks around the photo, as on the site. */
-function Corner({ top, left }: { top: boolean; left: boolean }) {
-  const len = 16;
-  return (
-    <div
-      style={{
-        position: "absolute",
-        width: len,
-        height: len,
-        [top ? "top" : "bottom"]: 0,
-        [left ? "left" : "right"]: 0,
-        [top ? "borderTop" : "borderBottom"]: `1.5px solid ${c.ink3}`,
-        [left ? "borderLeft" : "borderRight"]: `1.5px solid ${c.ink3}`,
-      }}
-    />
-  );
-}
-
+/** The social preview uses the same profile, headline and portrait as the page. */
 export default async function OpenGraphImage({ params }: { params: LocaleParams }) {
   const locale = await getLocale(params);
-  const { site, facts, cv } = getContent(locale);
-
-  const [geist, geistSemiBold, serif, serifItalic, portrait] = await Promise.all([
-    // ImageResponse can't read woff2, so these are static TTF/WOFF copies of
-    // the site's fonts. The photo is profile.portrait.
+  const { site } = getContent(locale);
+  const text = work[locale];
+  const [geist, semibold, newsreader, portrait] = await Promise.all([
     readFile(join(process.cwd(), "assets/og-fonts/Geist-Regular.ttf")),
     readFile(join(process.cwd(), "assets/og-fonts/Geist-SemiBold.ttf")),
     readFile(join(process.cwd(), "assets/og-fonts/Newsreader-Medium.woff")),
-    readFile(join(process.cwd(), "assets/og-fonts/Newsreader-Italic.woff")),
     readFile(join(process.cwd(), "public", profile.portrait.src)),
   ]);
-  const portraitSrc = `data:image/png;base64,${portrait.toString("base64")}`;
-
-  // The headline, split into words so satori can wrap it like running text.
-  const words = site.headline
-    .split(" ")
-    .filter(Boolean)
-    .map((word) => ({ word, em: false }));
-
-  // Long headlines (German) get a smaller size so the button stays clear of the facts.
-  const headlineSize = site.headline.length > 85 ? 44 : 50;
-
-  const photoH = 384;
-  const photoW = Math.round((photoH * profile.portrait.width) / profile.portrait.height);
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          background: c.bg,
-          color: c.ink,
-          fontFamily: "Geist",
-        }}
-      >
-        {/* Site header */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            height: 76,
-            padding: "0 64px",
-            borderBottom: `1px solid ${c.line}`,
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "Geist SemiBold", fontSize: 19 }}>{profile.name}</div>
-            <div style={{ fontSize: 17, color: c.ink3 }}>{site.role}</div>
-          </div>
-          <div style={{ fontSize: 18, color: c.ink3 }}>{new URL(profile.url).host}</div>
-        </div>
-
-        {/* Hero */}
-        <div style={{ display: "flex", flex: 1, padding: "34px 64px 0", gap: 56 }}>
-          <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingTop: 18 }}>
-            {profile.openToWork && (
-              <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 19 }}>
-                <div style={{ width: 11, height: 11, borderRadius: 6, background: c.green }} />
-                <div style={{ fontFamily: "Geist SemiBold", color: c.greenInk }}>
+      <div style={{ ...size, display: "flex", padding: 68, background: "#fbfbf9", color: "#172321", fontFamily: "Geist", flexDirection: "column" }}>
+        <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", width: 640, flexDirection: "column" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#43504e" }}>
+              {profile.openToWork && (
+                <div style={{ display: "flex", alignItems: "center", gap: 12, color: "#1c6847", paddingRight: 18, borderRight: "1px solid #c1cbc7" }}>
+                  <div style={{ width: 12, height: 12, borderRadius: 6, background: "#23865a" }} />
                   {site.availability.headline}
                 </div>
-                <div style={{ width: 22, height: 1, background: c.lineStrong }} />
-                <div style={{ color: c.ink3 }}>{site.availability.detail}</div>
-              </div>
-            )}
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                marginTop: 26,
-                fontFamily: "Newsreader",
-                fontSize: headlineSize,
-                lineHeight: 1.12,
-                letterSpacing: -0.8,
-              }}
-            >
-              {words.map(({ word, em }, i) => (
-                <span
-                  key={i}
-                  style={{
-                    marginRight: Math.round(headlineSize * 0.24),
-                    ...(em ? { fontFamily: "Newsreader Italic", color: c.accent } : {}),
-                  }}
-                >
-                  {word}
-                </span>
-              ))}
+              )}
+              {site.location}
             </div>
-
-            <div style={{ display: "flex", marginTop: 34 }}>
-              <div
-                style={{
-                  display: "flex",
-                  padding: "14px 30px",
-                  borderRadius: 999,
-                  background: c.button,
-                  color: c.accentInk,
-                  fontFamily: "Geist SemiBold",
-                  fontSize: 20,
-                }}
-              >
-                {cv.mailButton}
-              </div>
+            <div style={{ marginTop: 40, fontFamily: "Newsreader", fontSize: 94, letterSpacing: "-0.035em", lineHeight: 1.1 }}>
+              {profile.name}
             </div>
+            <div style={{ display: "flex", gap: 16, alignItems: "center", fontSize: 32, letterSpacing: "-0.025em" }}>
+              <span style={{ fontWeight: 600 }}>{site.role}</span>
+              <div style={{ width: 6, height: 6, borderRadius: 3, background: "#c1cbc7" }} />
+              <span style={{ color: "#176358" }}>{text.focus}</span>
+            </div>
+            <div style={{ fontSize: 24, marginTop: 30, lineHeight: 1.5, color: "#43504e" }}>{text.lead}</div>
           </div>
-
-          {/* Portrait in its corner-mark frame */}
-          <div
-            style={{
-              display: "flex",
-              position: "relative",
-              padding: 10,
-              width: photoW + 20,
-              height: photoH + 20,
-            }}
-          >
-            <Corner top left />
-            <Corner top left={false} />
-            <Corner top={false} left />
-            <Corner top={false} left={false} />
+          <div style={{ display: "flex", width: 358, height: 378, background: "#fff", borderRadius: 22, overflow: "hidden" }}>
             <img
-              src={portraitSrc}
+              src={`data:image/png;base64,${portrait.toString("base64")}`}
+              width={416}
+              height={416}
               alt=""
-              width={photoW}
-              height={photoH}
-              style={{ borderRadius: 4, background: c.surfaceSunk }}
+              style={{
+                position: "absolute",
+                left: -48,
+                top: 0,
+                filter: "grayscale(100%)",
+              }}
             />
+            {/* Mask the slight tilt of the source image's top edge. */}
+            <svg width="358" height="18" viewBox="0 0 358 18" style={{ position: "absolute", top: 0, left: 0 }}>
+              <path d="M0 0H358V18L142 2H0Z" fill="#fff" />
+            </svg>
           </div>
         </div>
-
-        {/* Facts */}
-        <div style={{ display: "flex", margin: "0 64px", borderTop: `1px solid ${c.line}` }}>
-          {facts.map((fact) => (
-            <div
-              key={fact.value}
-              style={{ display: "flex", flexDirection: "column", flex: 1, padding: "16px 0 28px", gap: 2 }}
-            >
-              <div style={{ fontFamily: "Newsreader", fontSize: 23 }}>{fact.value}</div>
-              <div style={{ fontSize: 16, color: c.ink3 }}>{fact.label}</div>
-            </div>
-          ))}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 32, paddingTop: 24, borderTop: "1px solid #c1cbc7", color: "#176358", fontSize: 22 }}>
+          <span style={{ fontWeight: 600 }}>{new URL(profile.url).host}</span>
+          <span>{profile.email}</span>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Geist", data: geist, weight: 400, style: "normal" },
-        { name: "Geist SemiBold", data: geistSemiBold, weight: 600, style: "normal" },
-        { name: "Newsreader", data: serif, weight: 500, style: "normal" },
-        { name: "Newsreader Italic", data: serifItalic, weight: 400, style: "italic" },
+        { name: "Geist", data: geist, weight: 400 },
+        { name: "Geist", data: semibold, weight: 600 },
+        { name: "Newsreader", data: newsreader, weight: 500 },
       ],
     },
   );

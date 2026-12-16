@@ -6,7 +6,7 @@ export const site: SiteText = {
   headline: "Full-stack and cloud engineering with TypeScript and AWS, from requirement to production.",
 
   availability: {
-    headline: "Full-stack and cloud engineering with TypeScript and AWS, from requirement to production.",
+    headline: "Open to work",
     detail: "Remote, hybrid or on-site in the Düsseldorf area",
   },
 

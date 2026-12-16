@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f3f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#171d20" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfbf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#121b1b" },
   ],
   colorScheme: "light dark",
 };
@@ -52,7 +52,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { ui } = getContent(locale);
 
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body>
         <Script id="theme-init" strategy="beforeInteractive">
           {`try { const saved = localStorage.getItem("cekask-theme"); const preferred = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred; } catch { document.documentElement.dataset.theme = "light"; }`}
