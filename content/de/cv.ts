@@ -22,7 +22,7 @@ export const cv: CvText = {
   "headline": "Softwareentwickler | Full-Stack & Cloud Engineering",
   "summaryTitle": "Profil",
   "summary": [
-    "Softwareentwickler mit Schwerpunkt Full-Stack und Cloud Engineering: TypeScript, React, Next.js, Node.js und AWS mit CDK. Seit 01.2024 in der Hypoport-Gruppe (Qualitypool GmbH, später 1Blick GmbH) in einem sechsköpfigen Team, davor Enterprise-SaaS bei der InVision AG; Softwareentwicklung seit 2019 einschließlich Ausbildung. Aktuelles Eigenprojekt: IncidentLab, eine KI-gestützte Ursachenanalyse mit AWS Bedrock, RAG und eigenem MCP-Server."
+    "Softwareentwickler mit Schwerpunkt Full-Stack und Cloud Engineering: TypeScript, React, Next.js, Node.js und AWS mit CDK. Seit 01.2024 in der Hypoport-Gruppe (Qualitypool GmbH, später 1Blick GmbH) in einem sechsköpfigen Team, davor Enterprise-SaaS bei der InVision AG; Softwareentwicklung seit 2019 einschließlich Ausbildung. Aktuelles Eigenprojekt: IncidentLab, eine KI-gestützte Ursachenanalyse mit AWS Bedrock, RAG und eigenem MCP-Server, gemessen in 98 bewerteten Läufen (beste Konfiguration: 86 % der Ursachen gefunden, 44 von 44 Prompt-Injection-Angriffen abgewehrt)."
   ],
   "contactTitle": "Kontakt",
   "mailSubject": "Ihr Lebenslauf auf cekask.in",
@@ -97,12 +97,14 @@ export const cv: CvText = {
     {
       "period": "12.2026",
       "title": "IncidentLab · KI-gestützte Ursachenanalyse · Eigenprojekt",
-      "place": "Live-Demo: incidentlab.cekask.in · Code: github.com/VasiliCekaskin/incidentlab · AWS, RAG, MCP",
+      "place": "Live-Demo: incidentlab.cekask.in · Code: github.com/VasiliCekaskin/incidentlab · Amazon Bedrock, RAG, MCP, AWS CDK",
       "url": "https://incidentlab.cekask.in",
       "points": [
-        "Webanwendung zur Analyse von IT-Störungen: Ein Sprachmodell wertet Kontextinformationen aus und unterstützt die Eingrenzung möglicher Fehlerursachen.",
-        "RAG-Pipeline zur gezielten Suche nach relevantem Kontextwissen und dessen Bereitstellung für die KI-Analyse.",
-        "Eigener MCP-Server als standardisierte Schnittstelle für den Zugriff auf Werkzeuge und Datenquellen. Bereitstellung der Anwendung auf AWS."
+        "**Agent & Werkzeuge:** Ein Bedrock-Agent untersucht simulierte Störungen über meinen eigenen MCP-Server (9 Werkzeuge, rollenbasierter Zugriff, in der Demo nur lesend, Audit-Log) und liefert eine schemageprüfte Diagnose mit belegten Hinweisen.",
+        "**RAG:** Runbook-Suche mit BM25, Titan-Embeddings und hybridem Ranking im direkten Vergleich; die hybride Suche steigerte Amazon Nova Lite von 43 % auf 71 % gelöste Störungen.",
+        "**Evaluation:** 98 regelbasiert bewertete Läufe über 7 Störungen; die beste Konfiguration fand 86 % der Ursachen; 100 % der zitierten Belege in den Werkzeugausgaben nachweisbar; 44 von 44 Prompt-Injection-Angriffen abgewehrt; 0,0013 bis 0,04 $ pro Lauf.",
+        "**Automatische KI-Kostenbegrenzung:** Jeder Lauf ist auf 10 Modellaufrufe und feste Token-Limits begrenzt. Vor dem Start werden seine maximal möglichen Kosten per atomarem, bedingtem DynamoDB-Schreibvorgang gegen ein Tagesbudget von 3 $ reserviert, sodass parallele Läufe es nicht überschreiten können; 6 Läufe pro Besucher und Stunde. Bei 100 % des Monatsbudgets von 20 $ hängt eine AWS-Budgets-Aktion eine Deny-Policy an, die jeden Bedrock-Aufruf sperrt, unabhängig vom Anwendungscode.",
+        "**Deployment:** Serverless auf AWS, definiert mit CDK und durch Infrastrukturtests abgesichert; ein Fork, ein Setup-Skript und ein GitHub-Actions-Workflow stellen das gesamte System bereit."
       ]
     }
   ],

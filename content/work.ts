@@ -67,7 +67,7 @@ export const work: Record<Locale, WorkText> = {
       "highlights": [
         "Agent loop on Amazon Bedrock with hard limits and a schema-checked final diagnosis.",
         "My own MCP server with role-based access and an audit log; runbook search with keyword, embedding and hybrid retrieval, compared head to head.",
-        "Evaluation harness with rule-based grading and a prompt-injection test suite. The published results are generated from the raw data, not written by hand.",
+        "Measured, not claimed: 98 rule-graded runs on 7 incidents. The best configuration found 86 % of root causes, hybrid runbook search raised one model from 43 % to 71 %, all cited evidence was traceable to tool output, and 44 of 44 prompt-injection attacks were resisted, at $0.0013 to $0.04 per run. The published tables are generated from the raw results.",
         "Serverless on AWS, defined in CDK: layered cost limits up to an automatic budget kill switch, each covered by an infrastructure test.",
         "Reproducible: fork the repository, run one setup command and one GitHub Actions workflow, and the whole system runs in your own AWS account, deployed without stored keys (OIDC)."
       ],
@@ -322,7 +322,7 @@ export const work: Record<Locale, WorkText> = {
       "highlights": [
         "Agenten-Schleife auf Amazon Bedrock mit harten Limits und einer schemageprüften Abschlussdiagnose.",
         "Eigener MCP-Server mit rollenbasiertem Zugriff und Audit-Log; Runbook-Suche mit Stichwort-, Embedding- und hybrider Suche im direkten Vergleich.",
-        "Evaluierung mit regelbasierter Bewertung und einer Testreihe gegen Prompt Injection. Die veröffentlichten Ergebnisse werden aus den Rohdaten erzeugt, nicht von Hand geschrieben.",
+        "Gemessen statt behauptet: 98 regelbasiert bewertete Läufe über 7 Störungen. Die beste Konfiguration fand 86 % der Ursachen, die hybride Runbook-Suche steigerte ein Modell von 43 % auf 71 %, alle zitierten Belege waren in den Werkzeugausgaben nachweisbar und 44 von 44 Prompt-Injection-Angriffen wurden abgewehrt, bei 0,0013 bis 0,04 $ pro Lauf. Die veröffentlichten Tabellen werden aus den Rohdaten erzeugt.",
         "Serverlos auf AWS, definiert mit CDK: gestufte Kostenlimits bis zur automatischen Budget-Notbremse, jede Stufe durch einen Infrastruktur-Test abgesichert.",
         "Reproduzierbar: Repository forken, einen Setup-Befehl und einen GitHub-Actions-Workflow ausführen, und das ganze System läuft im eigenen AWS-Konto, ausgerollt ohne gespeicherte Schlüssel (OIDC)."
       ],

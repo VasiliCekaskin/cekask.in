@@ -22,7 +22,7 @@ export const cv: CvText = {
   "headline": "Software Engineer | Full-Stack & Cloud Engineering",
   "summaryTitle": "Profile",
   "summary": [
-    "Software engineer focused on full-stack and cloud engineering: TypeScript, React, Next.js, Node.js and AWS with CDK. Since 01.2024 in the Hypoport group (Qualitypool GmbH, later 1Blick GmbH) in a six-person team, before that enterprise SaaS at InVision AG; building software since 2019, including my apprenticeship. Current personal project: IncidentLab, AI-assisted root-cause analysis with AWS Bedrock, RAG and my own MCP server."
+    "Software engineer focused on full-stack and cloud engineering: TypeScript, React, Next.js, Node.js and AWS with CDK. Since 01.2024 in the Hypoport group (Qualitypool GmbH, later 1Blick GmbH) in a six-person team, before that enterprise SaaS at InVision AG; building software since 2019, including my apprenticeship. Current personal project: IncidentLab, AI-assisted root-cause analysis with AWS Bedrock, RAG and my own MCP server, measured in 98 graded runs (best configuration: 86 % of root causes found, 44 of 44 prompt-injection attacks resisted)."
   ],
   "contactTitle": "Contact",
   "mailSubject": "Your CV on cekask.in",
@@ -97,12 +97,14 @@ export const cv: CvText = {
     {
       "period": "12.2026",
       "title": "IncidentLab · AI-assisted root-cause analysis · Personal project",
-      "place": "Live demo: incidentlab.cekask.in · Code: github.com/VasiliCekaskin/incidentlab · AWS, RAG, MCP",
+      "place": "Live demo: incidentlab.cekask.in · Code: github.com/VasiliCekaskin/incidentlab · Amazon Bedrock, RAG, MCP, AWS CDK",
       "url": "https://incidentlab.cekask.in",
       "points": [
-        "Web application for analysing IT incidents: a language model evaluates context information and helps narrow down possible root causes.",
-        "RAG pipeline that searches for relevant context knowledge and provides it to the AI analysis.",
-        "Own MCP server as a standardized interface for accessing tools and data sources. Application deployed on AWS."
+        "**Agent & tools:** A Bedrock agent investigates simulated outages through my own MCP server (9 tools, role-based access so the demo agent can only read, audit log) and returns a schema-checked diagnosis with cited evidence.",
+        "**RAG:** Runbook search with BM25, Titan embeddings and hybrid ranking, compared head to head; hybrid search raised Amazon Nova Lite from 43 % to 71 % of incidents solved.",
+        "**Evaluation:** 98 rule-graded runs on 7 incidents; the best configuration found 86 % of root causes; 100 % of cited evidence traceable to tool output; 44 of 44 prompt-injection attacks resisted; $0.0013 to $0.04 per run.",
+        "**Automatic AI cost limiting:** Each run is capped at 10 model calls and fixed token limits. Before a run starts, its worst-case cost is reserved against a $3 daily budget with an atomic conditional DynamoDB write, so parallel runs cannot overspend; 6 runs per visitor per hour. At 100 % of the $20 monthly budget, an AWS Budgets action attaches a deny policy that blocks every Bedrock call, independent of the application code.",
+        "**Deployment:** Serverless on AWS, defined in CDK and covered by infrastructure tests; a fork, one setup script and one GitHub Actions workflow deploy the whole system."
       ]
     }
   ],
